@@ -43,6 +43,7 @@ class ScamLeadController extends \App\Foundation\Controller
             permit(Permission::SCAM_LEAD_TRANSFER, only: ['transfer']),
             permit(Permission::SCAM_LEAD_BULK_DELETE, only: ['bulkDelete']),
             permit(Permission::SCAM_LEAD_BULK_TRANSFER, only: ['bulkTransfer']),
+            permit(Permission::SCAM_LEAD_LIST, only: ['chatHistory']),
         ];
     }
 
@@ -211,6 +212,27 @@ class ScamLeadController extends \App\Foundation\Controller
 
         return $this->responseService->json(success: true, html: $html, data: [
             'count' => $leads->count(),
+        ]);
+    }
+
+    public function chatHistory(ScamLead $scamLead): JsonResponse
+    {
+        $scamLead->load([
+            'chatSessions' => function($query) {
+                $query->orderBy('created_at', 'desc');
+            },
+            'chatSessions.messages' => function($query) {
+                $query->orderBy('created_at', 'asc');
+            }
+        ]);
+
+        $html = view('admin.scam-leads.ssr.chat_history_modal', [
+            'lead' => $scamLead,
+            'sessions' => $scamLead->chatSessions,
+        ])->render();
+
+        return $this->responseService->json(success: true, html: $html, data: [
+            'count' => $scamLead->chatSessions->count(),
         ]);
     }
 }

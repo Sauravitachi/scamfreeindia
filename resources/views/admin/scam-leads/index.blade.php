@@ -92,6 +92,21 @@
     </div>
     @include('admin.scam-leads._edit_offcanvas')
     @include('admin.scam-leads._duplicate_leads_offcanvas')
+    <div class="modal fade" id="chatTranscriptModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-weight-bold">
+                        <i class="ti ti-messages text-primary mr-1"></i> Visitor Chat Transcript
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <!-- Loaded via AJAX -->
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('script')
@@ -242,7 +257,12 @@
                                 .attr('role', 'button')
                                 .attr('onclick', `DUPLICATE_LEADS_MODULE.open(${row.id})`).outerHtml() : '';
 
-                            return data + $countElem;
+                            const chatUrl = "{{ route('admin.scam-leads.chat-history', ':id') }}".replace(':id', row.id).replace('%3Aid', row.id);
+                            const chatBtn = (row.chat_sessions_count > 0)
+                                ? `<a href="javascript:void(0)" class="btn-view-chat badge bg-blue-lt ms-2 text-decoration-none" data-url="${chatUrl}" title="View Chat Transcript"><i class="ti ti-messages"></i> Chat (${row.chat_sessions_count})</a>`
+                                : '';
+
+                            return data + $countElem + chatBtn;
                         }
                     },
                     {
@@ -277,6 +297,9 @@
 
                             if(data.slug == 'whatsapp') {
                                 icon = 'brand-whatsapp text-success fs-2';
+                            } else if(data.slug == 'chatbot') {
+                                icon = 'robot text-primary fs-2';
+                                label = 'Chatbot';
                             } else if(data.slug == 'instagram') {
                                 icon = 'brand-instagram text-danger fs-2';
                             } else if(data.slug.startsWith('website')) {
@@ -307,8 +330,12 @@
                         render: function(data, type, row, meta) {
 
                             const actionButtonView = row['errors'].length <=0 ? Action.transfer(data) : '';
+                            const chatHistUrl = "{{ route('admin.scam-leads.chat-history', ':id') }}".replace(':id', data).replace('%3Aid', data);
+                            const chatAction = (row.chat_sessions_count > 0)
+                                ? `<a href="javascript:void(0)" class="btn-view-chat text-primary mx-1" data-url="${chatHistUrl}" title="View Chat Transcript"><i class="ti ti-messages fs-2"></i></a>`
+                                : '';
 
-                            return actionButtonView + Action.edit(data) + Action.delete(data);
+                            return actionButtonView + chatAction + Action.edit(data) + Action.delete(data);
                         }
                     },
                 ],
@@ -524,7 +551,26 @@
                 content: html
             });
         }
-
+            $(document).on('click', '.btn-view-chat', function() {
+                const url = $(this).data('url');
+                
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    beforeSend: function() {
+                        // Show loader if any
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#chatTranscriptModal .modal-body').html(response.html);
+                            $('#chatTranscriptModal').modal('show');
+                        }
+                    },
+                    error: function() {
+                        toastr.error('Unable to fetch chat transcript');
+                    }
+                });
+            });
 
     </script>
 @endpush

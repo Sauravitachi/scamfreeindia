@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\ChangeScamStatusRequest;
 use App\Models\Scam;
 use App\Models\ScamRegistrationAmount;
 use App\Models\ScamStatus;
+use App\Models\ScamStatusRecord;
 use App\Models\ScamStatusFile;
 use App\Services\ScamService;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +30,7 @@ class ChangeStatus
 
             $type     = $data['type'];
             $statusId = (int) $data['status_id'];
+            $status = ScamStatus::find($statusId);
 
             /* ================= CURRENT STATUS ================= */
             $currentStatus = $scam->getStatus(
@@ -97,6 +99,12 @@ class ChangeStatus
                 $scam->update();
             }
 
+            if ($type === ScamStatusType::SALES->value && $status?->slug === 'ringing') {
+                ScamStatusRecord::find($scam->sales_status_record_id)?->update([
+                    'ringing_count' => $request->validated('ringing_count'),
+                ]);
+            }
+
             /* ================= REGISTERED LOGIC (USING SLUG) ================= */
             log::info('Checking for REGISTERED status logic', [
                 'type' => $type,
@@ -104,7 +112,6 @@ class ChangeStatus
                 'scam_id' => $scam->id,
             ]);
 
-            $status = ScamStatus::find($statusId);
             $isRegistered = $status?->isRegistered();
             $alreadyRegistered = $scam->registrations()->exists();
             $registrationAmountId =

@@ -56,6 +56,9 @@ class ScamLeadService extends Service
         $query->select($selects);
 
         $query->where("{$table}.is_duplicate", false);
+        if ($table === 'scam_leads') {
+            $query->withCount('chatSessions');
+        }
 
         /**
          * Scam Type Filter
@@ -105,6 +108,17 @@ class ScamLeadService extends Service
 
         $table->editColumn('errors', function (ScamLead $scamLead): array {
             return $scamLead->errors ?? [];
+        });
+
+        $table->addColumn('chat_sessions_count', function (ScamLead $sl): int {
+            return $sl->chat_sessions_count ?? 0;
+        });
+
+        $table->editColumn('source', function (ScamLead $lead) {
+            if ($lead->scamSource?->slug === 'chatbot' || ($lead->chat_sessions_count ?? 0) > 0) {
+                return '<span class="badge bg-blue-lt"><i class="ti ti-robot mr-1"></i> Chatbot</span>';
+            }
+            return e($lead->scamSource?->title ?? $lead->source ?? 'Manual');
         });
 
         $table->editColumn('existing_customer', function (ScamLead $scamLead): ?Customer {

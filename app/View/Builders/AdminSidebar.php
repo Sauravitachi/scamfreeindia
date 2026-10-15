@@ -67,6 +67,7 @@ class AdminSidebar extends Sidebar
 
             if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
                 $this->addSubmenu(title: 'Scam Leads', url: route('admin.scam-leads.index'));
+                $this->addSubmenu(title: 'Chat Sessions', url: route('admin.chat-sessions.index'));
             }
             if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
                 $this->addSubmenu(title: 'Lawyer Leads', url: route('admin.lawyer.index'));
@@ -199,6 +200,7 @@ class AdminSidebar extends Sidebar
            
             if ($this->user->can(Permission::LOGIN_SETTINGS->value)) {
                 $this->addSubmenu(title: 'Login Settings', url: route('admin.settings.login'));
+                $this->addSubmenu(title: 'Chatbot Settings', url: route('admin.settings.chatbot'));
             }
 
             if ($this->user->can(Permission::BUSINESS_SETTINGS->value)) {

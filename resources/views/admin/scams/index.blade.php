@@ -9,6 +9,25 @@
     white-space: nowrap;
 }
 
+.remark-image-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    min-height: 120px;
+    padding: .5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: .5rem;
+    background: var(--bs-light);
+}
+
+.remark-image-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
 </style>
 @php
     $user = auth()->user();
@@ -369,7 +388,17 @@
                     disable = true;
                 }
 
-                return `<select class="form-select table-td-select sales-status-select select2" data-sales-status="${statusId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Sales Status</option>${options}</select>`;
+                const statusSelect = `<select class="form-select table-td-select sales-status-select select2" data-sales-status="${statusId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Sales Status</option>${options}</select>`;
+                if (selectedStatus?.slug !== 'ringing') {
+                    return statusSelect;
+                }
+
+                let ringingOptions = '';
+                for (let count = 1; count <= 10; count++) {
+                    ringingOptions += `<option value="${count}" ${scam.sales_status_record?.ringing_count == count ? 'selected' : ''}>${count} time${count === 1 ? '' : 's'}</option>`;
+                }
+
+                return `${statusSelect}<select class="form-select table-td-select ringing-count-select select2 mt-1" data-ringing-count="${scam.sales_status_record?.ringing_count ?? ''}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select ringing count</option>${ringingOptions}</select>`;
             },
 
             getDraftingAssigneeSelect: function(userId, scamId) {
@@ -607,6 +636,7 @@
 
                             const hasRemark = !!data;
                             const remarkEncoded = hasRemark ? encodeURIComponent(data) : '';
+                            const remarkImage = row.remark_image ? `{{ asset('storage') }}/${row.remark_image}` : '';
                             const icon = hasRemark ? 'ti ti-edit' : 'ti ti-plus';
                             const btnVariant = hasRemark ? 'btn-outline-secondary' : 'btn-outline-success';
 
@@ -616,6 +646,7 @@
                                     class="btn btn-sm ${btnVariant} ms-2 __edit_remark_btn"
                                     data-scam-id="${row.id}"
                                     data-remark="${remarkEncoded}"
+                                    data-remark-image="${remarkImage}"
                                     title="${hasRemark ? 'View / Edit remark' : 'Add remark'}"
                                 >
                                     <i class="${icon}"></i>
@@ -804,20 +835,49 @@
                 const scamId = $(this).data('scam-id');
                 const remarkEncoded = $(this).attr('data-remark') || '';
                 const remark = remarkEncoded ? decodeURIComponent(remarkEncoded) : '';
+                const remarkImage = $(this).attr('data-remark-image') || '';
                 const action = "{{ route('admin.scams.update-remark', ':id') }}".replace(':id', scamId);
 
-                const formHtml = `<form action="${action}" method="POST">
+                const currentImageHtml = remarkImage ? `<div class="mb-4">
+                    <label class="form-label fw-semibold">Current image</label>
+                    <div class="remark-image-preview"><a href="${remarkImage}" target="_blank" rel="noopener" title="Open image in a new tab"><img src="${remarkImage}" alt="Remark image"></a></div>
+                    </div>` : '';
+
+                const formHtml = `<form action="${action}" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="_method" value="PATCH">
                     <div class="mb-3">
                         <label class="form-label">Remark</label>
                         <textarea name="remark" class="form-control" rows="4">${escapeHtml(remark)}</textarea>
                     </div>
-                    <div class="text-end">
-                        <button type="submit" class="btn btn-primary">Save</button>
+                    ${currentImageHtml}
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Attach image <span class="text-muted fw-normal">(optional)</span></label>
+                        <input type="file" name="remark_image" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp">
+                        <div class="mt-3 __remark_image_preview d-none">
+                            <div class="remark-image-preview"><img src="" alt="Selected remark image preview"></div>
+                        </div>
+                        <div class="form-text">JPG, PNG, GIF, or WEBP up to 5 MB.</div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>Save remark</button>
                     </div>
                 </form>`;
 
                 openScamModalWithHtml(formHtml);
+
+                const $form = $('#ajax-scam-modal').find('form');
+                $form.find('input[name="remark_image"]').on('change', function() {
+                    const file = this.files?.[0];
+                    const $preview = $form.find('.__remark_image_preview');
+
+                    if (!file) {
+                        $preview.addClass('d-none').find('img').attr('src', '');
+                        return;
+                    }
+
+                    $preview.removeClass('d-none').find('img').attr('src', URL.createObjectURL(file));
+                });
             });
 
             $(document).on('app:main_table_redraw app:status_update_with_data_success app:status_change_with_data_modal_closed app:status_data_update_modal_closed', function() {
@@ -921,7 +981,10 @@
                         const status_id = $selectElement.val();
                         await $.post(url, {
                             status_id,
-                            type
+                            type,
+                            ringing_count: statusObject?.slug === 'ringing'
+                                ? (scam.sales_status_record?.ringing_count ?? 1)
+                                : null
                         }, function(res) {
                             if (res.success) {
                                 toast.open({
@@ -972,6 +1035,29 @@
                 $(document).trigger('app:status-update-data-modal.open', {
                     scamId: scamId,
                     statusId: statusId
+                });
+            });
+
+            $('#scams-table').on('change', '.ringing-count-select', function() {
+                const $selectElement = $(this);
+                const scamId = $selectElement.data('scam-id');
+                const scam = dtGetScamById(scamId);
+                const ringingStatus = scamStatuses.find((status) => status.slug === 'ringing');
+
+                $.post(Action.changeScamStatusUrl.replace(':id', scamId), {
+                    type: 'sales',
+                    status_id: ringingStatus.id,
+                    ringing_count: $selectElement.val()
+                }, function(res) {
+                    if (res.success) {
+                        toast.open({ type: 'success', message: 'Ringing count updated.' });
+                    } else {
+                        toast.open({ type: 'error', message: res.toast?.message || 'Update failed.' });
+                    }
+                    dtTable.draw(false);
+                }).fail(function() {
+                    toast.open({ type: 'error', message: 'Update failed.' });
+                    dtTable.draw(false);
                 });
             });
 

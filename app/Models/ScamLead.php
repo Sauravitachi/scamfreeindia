@@ -6,6 +6,7 @@ use App\Foundation\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ScamLead extends Model
 {
@@ -88,5 +89,10 @@ class ScamLead extends Model
     public function scamType(): BelongsTo
     {
         return $this->belongsTo(ScamType::class, 'scam_type_id');
+    }
+
+    public function chatSessions(): HasMany
+    {
+        return $this->hasMany(ChatSession::class, 'scam_lead_id');
     }
 }

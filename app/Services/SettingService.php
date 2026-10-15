@@ -67,4 +67,32 @@ class SettingService extends Service
             $this->set($key, $newValue, 'business');
         }
     }
+
+    public function updateChatbotSetting(\App\Http\Requests\Admin\ChatbotSettingsRequest $request): void
+    {
+        $keys = [
+            'chatbot_enabled',
+            'chatbot_gemini_api_key',
+            'chatbot_model',
+            'chatbot_temperature',
+            'chatbot_system_prompt',
+            'chatbot_default_action_link',
+            'chatbot_default_action_label_en',
+            'chatbot_default_action_label_hi',
+        ];
+
+        // chatbot_enabled switch handling (checkbox is only sent when checked)
+        $enabled = $request->boolean('chatbot_enabled') ? '1' : '0';
+        $this->set('chatbot_enabled', $enabled, 'chatbot');
+
+        foreach ($keys as $key) {
+            if ($key === 'chatbot_enabled') {
+                continue;
+            }
+            $value = $request->input($key);
+            $this->set($key, $value, 'chatbot');
+        }
+
+        ActivityLogService::getInstance()->changedSetting('Updated Chatbot Settings');
+    }
 }

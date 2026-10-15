@@ -7,6 +7,7 @@ use App\Services\FileService;
 use App\Services\AppUiDataService;
 use App\Models\AppUiData;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use JsValidator;
 
 class AppUiDataController extends Controller
@@ -115,6 +116,14 @@ class AppUiDataController extends Controller
         abort_if(!$dataSettings, 404);
 
         $rules = $dataSettings['validation_rules'];
+
+        if ($name === 'video_section') {
+            $request->validated_data = $request->validate($rules);
+
+            $method = "handle__$name";
+
+            return $this->$method($request, $name);
+        }
         
         // Expand wildcard rules for flat keys (e.g., expert_section_title_.*)
         $expandedRules = [];
@@ -163,6 +172,7 @@ class AppUiDataController extends Controller
         $appUiData->forceFill(['name' => $name, 'data' => json_encode($data)]);
 
         $appUiData->save();
+        Cache::forget('api_video_section_data');
 
         return redirect()->route('admin.app-ui-data.index')->with('success', 'UI Updated!');
     }

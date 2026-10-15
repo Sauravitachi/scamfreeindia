@@ -20,6 +20,7 @@ class ScamStatusRecord extends Model
         'status_id',
         'status_type',
         'status_remark',
+        'ringing_count',
         'status_notify_at',
         'status_notification_acknowledged_at',
         'causer_id',
@@ -36,6 +37,7 @@ class ScamStatusRecord extends Model
      */
     protected $casts = [
         'status_type' => ScamStatusType::class,
+        'ringing_count' => 'integer',
         'review' => ScamStatusReview::class,
         'status_notify_at' => 'datetime',
         'status_notification_acknowledged_at' => 'datetime',

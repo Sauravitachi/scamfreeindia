@@ -112,3 +112,9 @@ BC::for('admin.sub_admin', function (BreadcrumbTrail $trail): void {
     $trail->parent('admin.dashboard');
     $trail->push('Sub Admin', route('admin.sub_admin'));
 });
+
+Bc::for('admin.chat-sessions.index', function (BreadcrumbTrail $trail): void {
+    $trail->parent('admin.dashboard');
+    $trail->push('Chatbot Sessions', route('admin.chat-sessions.index'));
+});
+

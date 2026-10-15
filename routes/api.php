@@ -11,7 +11,7 @@ use App\Http\Controllers\Api\AstrologerConsultationController;
 use App\Http\Controllers\Api\LawyerController;
 use App\Http\Controllers\Api\VltradingController;
 use App\Http\Controllers\Admin\HomeController;
-
+use App\Http\Controllers\Api\ChatApiController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -35,3 +35,6 @@ Route::get('/expert-section', [HomeController::class, 'getExpertSectionData']);
 Route::get('/astrologers', [HomeController::class, 'getExpertSectionData']);
 Route::post('/astrologer/consult', [AstrologerConsultationController::class, 'store']);
 Route::get('/lawyer/list', [LawyerController::class, 'lawyers']);
+Route::middleware('throttle:60,1')->group(function () {
+    Route::post('/chat/ask', [ChatApiController::class, 'ask']);
+});

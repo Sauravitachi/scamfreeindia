@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Constants\Permission;
 use App\DTO\Toast;
 use App\Http\Requests\Admin\BusinessSettingsRequest;
+use App\Http\Requests\Admin\ChatbotSettingsRequest;
 use App\Models\Role;
 use App\Models\Setting;
 use App\Services\ActivityLogService;
@@ -31,7 +32,7 @@ class SettingsController extends \App\Foundation\Controller
     public static function middleware(): array
     {
         return [
-            permit(Permission::LOGIN_SETTINGS, only: ['login']),
+            permit(Permission::LOGIN_SETTINGS, only: ['login', 'chatbot', 'updateChatbotSetting']),
             permit(Permission::BUSINESS_SETTINGS, only: ['business', 'updateBusinessSetting']),
         ];
     }
@@ -69,5 +70,21 @@ class SettingsController extends \App\Foundation\Controller
         $this->service->updateBusinessSetting($request);
 
         return $this->responseService->json(success: true, toast: new Toast('success', 'Settings Updated!'));
+    }
+
+    public function chatbot(): View
+    {
+        $settings = Setting::where('tag', 'chatbot')->get(['key', 'value'])->keyBy('key');
+
+        $this->activityLogService->visited('chatbot settings');
+
+        return view('admin.settings.chatbot', compact('settings'));
+    }
+
+    public function updateChatbotSetting(ChatbotSettingsRequest $request): JsonResponse
+    {
+        $this->service->updateChatbotSetting($request);
+
+        return $this->responseService->json(success: true, toast: new Toast('success', 'Chatbot Settings Updated!'));
     }
 }

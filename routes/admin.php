@@ -113,8 +113,14 @@ $routes = function () {
             Route::get('{scam_lead}/similar-leads', 'similarLeads')->name('similar-leads');
             Route::delete('bulk-delete', 'bulkDelete')->name('bulk-delete');
             Route::post('bulk-transfer', 'bulkTransfer')->name('bulk-transfer');
+            Route::get('{scam_lead}/chat-history', 'chatHistory')->name('chat-history');
         });
         Route::resource('scam-leads', ScamLeadController::class);
+
+        Route::prefix('chat-sessions')->as('chat-sessions.')->controller(\App\Http\Controllers\Admin\ChatSessionController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{chat_session}/transcript', 'transcript')->name('transcript');
+        });
 
         Route::prefix('lawyer')->as('lawyer.')->controller(LawyerController::class)->group(function () {
             Route::post('{lawyer}/transfer', 'transfer')->name('transfer');
@@ -158,6 +164,8 @@ $routes = function () {
             Route::match([HttpMethod::GET->value, HttpMethod::POST->value], 'login', 'login')->name('login');
             Route::get('business', 'business')->name('business');
             Route::post('business', 'updateBusinessSetting')->name('update-business.settings');
+            Route::get('chatbot', 'chatbot')->name('chatbot');
+            Route::post('chatbot', 'updateChatbotSetting')->name('update-chatbot.settings');            
         });
         Route::resource('scam-types', ScamTypeController::class);
         Route::prefix('scam-statuses')->name('scam-statuses.')->controller(ScamStatusController::class)->group(function () {

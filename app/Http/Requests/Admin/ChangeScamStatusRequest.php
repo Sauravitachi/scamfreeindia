@@ -30,6 +30,7 @@ class ChangeScamStatusRequest extends \App\Foundation\FormRequest
         return [
             'type' => ['required', 'string', Rule::in([ScamStatusType::SALES, ScamStatusType::DRAFTING])],
             'status_id' => ['nullable', 'integer', Rule::exists('scam_statuses', 'id')],
+            'ringing_count' => ['nullable', 'integer', 'between:1,10'],
             'files' => ['nullable', 'array'],
             'files.*' => ['integer', 'gt:0'],
 

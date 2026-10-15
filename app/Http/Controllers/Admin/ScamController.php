@@ -47,6 +47,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\ScamExport;
@@ -345,9 +346,19 @@ class ScamController extends \App\Foundation\Controller
 
         $request->validate([
             'remark' => ['nullable', 'string', 'max:2000'],
+            'remark_image' => ['nullable', 'image', 'max:5120', 'mimes:jpg,jpeg,png,gif,webp'],
         ]);
 
         $scam->remark = $request->input('remark');
+
+        if ($request->hasFile('remark_image')) {
+            if ($scam->remark_image) {
+                Storage::disk('public')->delete($scam->remark_image);
+            }
+
+            $scam->remark_image = $request->file('remark_image')->store('scam-remarks', 'public');
+        }
+
         $scam->save();
 
         $this->activityLogService->updated('scam remark', $scam);
