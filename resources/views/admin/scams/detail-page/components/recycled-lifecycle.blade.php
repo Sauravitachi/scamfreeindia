@@ -15,7 +15,7 @@
 
 <div class="card mb-3">
     <div class="card-body">
-        <div class="h2 card-title">Case Lifecycle</div>
+        <div class="h2 card-title">Project Lifecycle</div>
         <div class="h3 t-3 timeline_container">
             @php $hasActivities = false; @endphp
             @foreach ($ancestors as $scamItem)

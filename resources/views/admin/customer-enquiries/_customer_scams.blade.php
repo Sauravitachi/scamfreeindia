@@ -13,10 +13,10 @@
                                 <th>Sales Assignee</th>
                             @endif
                             @if ($userType === 'drafting' || $userType === 'admin')
-                                <th>Drafting Assignee</th>
+                                <th>Delivery Lead</th>
                             @endif
-                            <th>Scam Type</th>
-                            <th>Scam Amount</th>
+                            <th>Service Category</th>
+                            <th>Deal Value</th>
                             <th>Date/Time</th>
                         </tr>
                     </thead>

@@ -7,11 +7,11 @@
     $isUserDrafting = $user->getRoleString() === 'drafting';
 
     if ($userType === 'drafting') {
-        $pageTitle = 'Drafting Escalations';
+        $pageTitle = 'Delivery Escalations';
     } elseif ($userType === 'sales') {
-        $pageTitle = 'Sales Enquiries';
+        $pageTitle = 'Client Enquiries';
     } else {
-        $pageTitle = $assigneeType == 'sales' ?  'Sales Enquiries' : 'Drafting Escalations';
+        $pageTitle = $assigneeType == 'sales' ?  'Client Enquiries' : 'Delivery Escalations';
     }
 
 @endphp
@@ -82,16 +82,16 @@
                     'data' => [
                         ['title' => 'Sr.'],
                         ['title' => ''],
-                        ['title' => 'Customer'],
+                        ['title' => 'Client'],
                         ['title' => 'Occurrence'],
                         ['title' => 'Source'],
-                        ['title' => 'Scam Amount'],
-                        ['title' => 'Sales Assignee', 'permit' => $userType === 'sales' || $userType === 'admin', 'visible' => $assigneeType === 'sales'],
+                        ['title' => 'Deal Value'],
+                        ['title' => 'Sales Lead', 'permit' => $userType === 'sales' || $userType === 'admin', 'visible' => $assigneeType === 'sales'],
                         ['title' => 'Sales Enquiry Status', 'permit' => $userType === 'sales' || $userType === 'admin', 'visible' => $assigneeType === 'sales'],
-                        ['title' => 'Drafting Assignee', 'permit' => $userType === 'drafting' || $userType === 'admin', 'visible' => $assigneeType === 'drafting'],
-                        ['title' => 'Drafting Enquiry Status', 'permit' => $userType === 'drafting' || $userType === 'admin', 'visible' => $assigneeType === 'drafting'],
-                        ['title' => 'Case Sales Status', 'permit' => $userType === 'sales' || $userType === 'admin', 'visible' => $assigneeType === 'sales'],
-                        ['title' => 'Case Drafting Status', 'permit' => $userType === 'drafting' || $userType === 'admin', 'visible' => $assigneeType === 'drafting'],
+                        ['title' => 'Delivery Lead', 'permit' => $userType === 'drafting' || $userType === 'admin', 'visible' => $assigneeType === 'drafting'],
+                        ['title' => 'Delivery Enquiry Status', 'permit' => $userType === 'drafting' || $userType === 'admin', 'visible' => $assigneeType === 'drafting'],
+                        ['title' => 'Deal Sales Stage', 'permit' => $userType === 'sales' || $userType === 'admin', 'visible' => $assigneeType === 'sales'],
+                        ['title' => 'Project Delivery Stage', 'permit' => $userType === 'drafting' || $userType === 'admin', 'visible' => $assigneeType === 'drafting'],
                         ['title' => 'Created At'],
                         ['title' => 'Action']
                     ],
@@ -166,7 +166,7 @@
                     `<option value="${user.id}" ${userId && userId == user.id ? 'selected' : ''} ${disableOption ? 'disabled' : ''}>${user.name}</option>`;
             });
             const disable = {{ $userType === 'admin' ? 'false' : 'true' }};
-            return `<select class="form-select table-td-select drafting-assignee-select select2" data-drafting-assignee="${userId}" data-enquiry-id="${enquiryId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Drafting Assignee</option>${options}</select>`;
+            return `<select class="form-select table-td-select drafting-assignee-select select2" data-drafting-assignee="${userId}" data-enquiry-id="${enquiryId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Delivery Lead</option>${options}</select>`;
         },
 
         getSalesStatusSelect: function(statusId, enquiryId) {
@@ -198,7 +198,7 @@
             });
             let disable = false;
 
-            return `<select class="form-select table-td-select drafting-status-select select2" data-status="${statusId}" data-enquiry-id="${enquiryId}" ${disable ? 'disabled' : ''}><option value>Select Drafting Status</option>${options}</select>`;
+            return `<select class="form-select table-td-select drafting-status-select select2" data-status="${statusId}" data-enquiry-id="${enquiryId}" ${disable ? 'disabled' : ''}><option value>Select Delivery Stage</option>${options}</select>`;
         },
 
         getScamSalesStatusSelect: function(statusId, scamId, enquiryId) {
@@ -252,7 +252,7 @@
                 disable = true;
             }
 
-            return `<select class="form-select table-td-select scam-drafting-status-select select2" data-drafting-status="${statusId}" data-enquiry-id="${enquiryId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Drafting Status</option>${options}</select>`;
+            return `<select class="form-select table-td-select scam-drafting-status-select select2" data-drafting-status="${statusId}" data-enquiry-id="${enquiryId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Delivery Stage</option>${options}</select>`;
         },
 
     };

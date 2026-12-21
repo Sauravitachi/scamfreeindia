@@ -165,6 +165,7 @@ $routes = function () {
             Route::get('business', 'business')->name('business');
             Route::post('business', 'updateBusinessSetting')->name('update-business.settings');
             Route::get('chatbot', 'chatbot')->name('chatbot');
+            Route::get('chatbot/leads', 'chatbotLeads')->name('chatbot.leads');
             Route::post('chatbot', 'updateChatbotSetting')->name('update-chatbot.settings');            
         });
         Route::resource('scam-types', ScamTypeController::class);

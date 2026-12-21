@@ -30,7 +30,7 @@
                 'data' => [
                     ['title' => 'Sr.', 'classname' => 'text-center'],
                     ['title' => 'Track Id'],
-                    ['title' => 'Customer'],
+                    ['title' => 'Client'],
                     ['title' => 'Scam'],
                     ['title' => 'Type'],
                     ['title' => 'Assignee'],

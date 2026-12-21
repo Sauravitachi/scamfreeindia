@@ -15,12 +15,12 @@
     <div class="row mb-5">
 
         <div class="col-lg-6">
-            <x-admin.input name='slug' label='Scam Type Slug' placeholder='Enter Scam Type slug' :value="$scamType?->slug"
+            <x-admin.input name='slug' label='Category Slug' placeholder='e.g. ai_automation' :value="$scamType?->slug"
                 required />
         </div>
 
         <div class="col-lg-6">
-            <x-admin.input name='title' label='Scam Type Title' placeholder='Enter Scam Type Title' :value="$scamType?->title"
+            <x-admin.input name='title' label='Service Category Title' placeholder='e.g. AI Solutions & Automation' :value="$scamType?->title"
                 required />
         </div>
 

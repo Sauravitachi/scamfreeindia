@@ -49,6 +49,7 @@ class ChatSession extends Model
             'stock_broker', 'stock_broker_issue' => 'Stock Broker Issue',
             'advisory', 'advisory_issue' => 'Advisory Issue',
             'listed_company', 'listed_company_issue' => 'Listed Company Issue',
+            'existing_complaint' => 'Existing Complaint',
             'lawyer', 'legal_consultation' => 'Lawyer Consultation',
             'cyber_crime' => 'Cyber Crime',
             'sebi_fraud' => 'SEBI Fraud',
@@ -63,6 +64,7 @@ class ChatSession extends Model
             'stock_broker', 'stock_broker_issue' => 'badge bg-primary text-white',
             'advisory', 'advisory_issue' => 'badge bg-purple text-white',
             'listed_company', 'listed_company_issue' => 'badge bg-warning text-dark',
+            'existing_complaint' => 'badge bg-info text-white',
             'lawyer', 'legal_consultation' => 'badge bg-success text-white',
             default => 'badge bg-secondary text-white',
         };

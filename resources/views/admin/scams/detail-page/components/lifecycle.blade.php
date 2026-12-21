@@ -38,7 +38,7 @@
     </div>
 </div>
 
-<!-- Real-Time Chat Component for this specific Case -->
+<!-- Real-Time Chat Component for this Project / Deal -->
 <div class="card mb-3">
     <div class="card-body p-0">
         @php

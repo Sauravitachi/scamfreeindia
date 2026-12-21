@@ -17,28 +17,28 @@
                     </h3>
                 </div>
                 <div class="col-lg-6">
-                    <x-admin.select name='sales_assignee_id' id="sales_assignee_bulk_select" label='Sales Assignee' class="select2" placeholder="Same as current 🟢" />
+                    <x-admin.select name='sales_assignee_id' id="sales_assignee_bulk_select" label='Sales Lead' class="select2" placeholder="Same as current 🟢" />
                 </div>
                 <div class="col-lg-6">
                     @php($options = $scamStatuses->where('type', 'sales')->where('status_update_fields_exists', 0))
                     @php($options = $options->pluck('title', 'id')->prepend('Select', 0)->toArray())
-                    <x-admin.select name='sales_status_id' label='Sales Status' class="select2" :options="$options"
+                    <x-admin.select name='sales_status_id' label='Sales Stage' class="select2" :options="$options"
                         placeholder="Same as current 🟢" />
                 </div>
             </div>
             <div class="row mb-3">
                 <div class="col-12">
                     <h3>
-                        Drafting Details
+                        Delivery Details
                     </h3>
                 </div>
                 <div class="col-lg-6">
-                    <x-admin.select name='drafting_assignee_id' id="drafting_assignee_bulk_select" label='Drafting Assignee' class="select2" placeholder="Same as current 🟢" />
+                    <x-admin.select name='drafting_assignee_id' id="drafting_assignee_bulk_select" label='Delivery Lead' class="select2" placeholder="Same as current 🟢" />
                 </div>
                 <div class="col-lg-6">
                     @php($options = $scamStatuses->where('type', 'drafting')->where('status_update_fields_exists', 0))
                     @php($options = $options->pluck('title', 'id')->prepend('Select', 0)->toArray())
-                    <x-admin.select name='drafting_status_id' label='Drafting Status' class="select2" :options="$options"
+                    <x-admin.select name='drafting_status_id' label='Delivery Stage' class="select2" :options="$options"
                         placeholder="Same as current 🟢" />
                 </div>
             </div>

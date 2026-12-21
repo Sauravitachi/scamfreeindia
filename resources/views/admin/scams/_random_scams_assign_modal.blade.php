@@ -30,7 +30,7 @@
                     </x-admin.input>
                 </div>
                 <div class="col-12">
-                    <x-admin.select name='assignees[]' label='Sales Assignee' class="modal-select2" multiple>
+                    <x-admin.select name='assignees[]' label='Sales Lead' class="modal-select2" multiple>
                        
                         @foreach ($salesUsers->where('status', true) as $user)
                             <option value="{{ $user->id }}">{{ $user->name }}</option>

@@ -36,7 +36,7 @@
                     @can(Permission::SCAM_TYPE_FILTER)
                         <div class="col-lg-4">
                             @php($options = $scamTypes->pluck('title', 'id')->toArray())
-                            <x-admin.select name='scam_type_id' label='Scam Type' class="filter-select2" :options="$options" multiple />
+                            <x-admin.select name='scam_type_id' label='Service Category' class="filter-select2" :options="$options" multiple />
                             <x-admin.checkbox name='exclude_scam_type_id' label='Exclude' />
                         </div>
                     @endcan
@@ -75,7 +75,7 @@
                         @can(Permission::SALES_ASSIGNEE_FILTER)
                             @php($options = $salesUsers->pluck('name', 'id'))
                             @php($options = $options->prepend('UnAssigned 🔴', -1)->toArray())
-                            <x-admin.select name='sales_assignee_id' label='Sales Assignee' class="filter-select2" :options="$options" :selected="request()->input('filter_sales_assignee_id')" multiple />
+                            <x-admin.select name='sales_assignee_id' label='Sales Lead' class="filter-select2" :options="$options" :selected="request()->input('filter_sales_assignee_id')" multiple />
                             <div class="d-flex gap-3">
                                 <x-admin.checkbox name='exclude_sales_assignee_id' :checked="request()->boolean('exclude_sales_assignee_id')" label='Exclude' />
                                 <x-admin.checkbox name='history_sales_assignee_id' label='History' />
@@ -85,7 +85,7 @@
                         @can(Permission::SALES_STATUS_FILTER)
                             @php($options = $scamStatuses->where('type', 'sales')->pluck('title', 'id'))
                             @php($options = $options->prepend('Without Status 🔴', -1)->toArray())
-                            <x-admin.select name='sales_status_id' label='Sales Status' class="filter-select2" :options="$options" :selected="request()->input('filter_sales_status_id')" multiple />
+                            <x-admin.select name='sales_status_id' label='Sales Stage' class="filter-select2" :options="$options" :selected="request()->input('filter_sales_status_id')" multiple />
                             <x-admin.checkbox name='exclude_sales_status_id' label='Exclude' />
                         @endcan
                     </div>
@@ -128,7 +128,7 @@
                     @can(Permission::DRAFTING_ASSIGNEE_FILTER)
                         @php($options = $draftingUsers->pluck('name', 'id'))
                         @php($options = $options->prepend('UnAssigned 🔴', -1)->toArray())
-                        <x-admin.select name='drafting_assignee_id' label='Drafting Assignee' class="filter-select2" :options="$options" :selected="request()->input('filter_drafting_assignee_id')" multiple />
+                        <x-admin.select name='drafting_assignee_id' label='Delivery Lead' class="filter-select2" :options="$options" :selected="request()->input('filter_drafting_assignee_id')" multiple />
                         <div class="d-flex gap-3">
                             <x-admin.checkbox name='exclude_drafting_assignee_id' :checked="request()->boolean('exclude_drafting_assignee_id')" label='Exclude' />
                             <x-admin.checkbox name='history_drafting_assignee_id' label='History' />
@@ -138,7 +138,7 @@
                     @can(Permission::DRAFTING_STATUS_FILTER)
                         @php($options = $scamStatuses->where('type', 'drafting')->pluck('title', 'id'))
                         @php($options = $options->prepend('Without Status 🔴', -1)->toArray())
-                        <x-admin.select name='drafting_status_id' label='Drafting Status' class="filter-select2" :options="$options" :selected="request()->input('filter_drafting_status_id')" multiple />
+                        <x-admin.select name='drafting_status_id' label='Delivery Stage' class="filter-select2" :options="$options" :selected="request()->input('filter_drafting_status_id')" multiple />
                         <x-admin.checkbox name='exclude_drafting_status_id' label='Exclude' />
                     @endcan
                 </div>

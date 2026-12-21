@@ -143,7 +143,7 @@
                 Popup.askConfirmation({
                     variant: 'danger',
                     icon: 'ti ti-trash',
-                    message: `You are about to delete the <strong>lawyer</strong>.<br>If you proceed, you won't be able to revert this.`,
+                    message: `You are about to delete the <strong>consultant</strong>.<br>If you proceed, you won't be able to revert this.`,
                     onConfirm: async function() {
                         const url = Action.deleteUrl.replace(':id', id);
                         await runAjax({

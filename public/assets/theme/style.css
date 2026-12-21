@@ -1,23 +1,27 @@
 .modern-bg {
     background: linear-gradient(135deg, #e3f0ff 0%, #f8fbff 100%) !important;
 }
+
 .modern-header {
     background: #2563eb !important;
     color: #fff !important;
-    box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
 }
+
 .modern-footer {
     background: #f1f5f9 !important;
     color: #64748b !important;
     border-top: 1px solid #e2e8f0;
 }
+
 .modern-card {
     background: #fff !important;
     border-radius: 12px;
-    box-shadow: 0 2px 12px rgba(37,99,235,0.06);
+    box-shadow: 0 2px 12px rgba(37, 99, 235, 0.06);
     border: 1px solid #e0e7ef;
     padding: 1.5rem;
 }
+
 .modern-btn-primary {
     background: #2563eb !important;
     color: #fff !important;
@@ -25,16 +29,20 @@
     border: none;
     transition: background 0.2s;
 }
+
 .modern-btn-primary:hover {
     background: #1d4ed8 !important;
 }
+
 .modern-link {
     color: #2563eb !important;
     text-decoration: underline;
 }
+
 .modern-link:hover {
     color: #1d4ed8 !important;
 }
+
 /* ...existing code... */
 .iti {
     width: 100% !important;

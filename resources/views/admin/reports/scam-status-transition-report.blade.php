@@ -23,11 +23,11 @@
                     </div>
                     <div class="col-md-3 col-12">
                         @php($salesOptions = $salesStatuses->pluck('title', 'title')->prepend('Without Status 🔴', 'Without Status')->toArray())
-                        <x-admin.select name='sales_status' label='Sales Status' class="select2" :options="$salesOptions" placeholder="All Sales" :selected="request()->input('sales_status')"/>
+                        <x-admin.select name='sales_status' label='Sales Stage' class="select2" :options="$salesOptions" placeholder="All Sales" :selected="request()->input('sales_status')"/>
                     </div>
                     <div class="col-md-3 col-12">
                         @php($draftingOptions = $draftingStatuses->pluck('title', 'title')->prepend('Without Status 🔴', 'Without Status')->toArray())
-                        <x-admin.select name='drafting_status' label='Drafting Status' class="select2" :options="$draftingOptions" placeholder="All Drafting" :selected="request()->input('drafting_status')"/>
+                        <x-admin.select name='drafting_status' label='Delivery Stage' class="select2" :options="$draftingOptions" placeholder="All Drafting" :selected="request()->input('drafting_status')"/>
                     </div>
                     <div class="col-md-3 col-12">
                         @if (auth()->user()->hasAnyRole(['Admin', 'Super Admin', 'Manager', 'Sub Admin', 'Product Head', 'MIS', 'Auditor', 'Tech Team']))
@@ -54,7 +54,7 @@
             <table id="transitions-table" class="table table-bordered table-striped" style="width:100%">
                 <thead>
                     <tr>
-                        <th>Customer</th>
+                        <th>Client</th>
                         <th>Category</th>
                         <th>User</th>
                         <th>From Status</th>

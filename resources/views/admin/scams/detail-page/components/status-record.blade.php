@@ -18,7 +18,7 @@
                 </td>
             </tr>
             {{-- <tr>
-                <td class="text-start">Scam Status</td>
+                <td class="text-start">Pipeline Stage</td>
                 <td class="text-end">
                     <span class="rounded p-1">
                         {{ $status->title }}

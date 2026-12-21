@@ -172,20 +172,20 @@
                         ['title' => 'Sr.'],
                         ['title' => '', 'permit' => $pms->bulkSelectedRequired],
                         ['title' => 'Track Id'],
-                        ['title' => 'Customer'],
-                        ['title' => 'Scam Type'],
-                        ['title' => 'Scam Amount'],
+                        ['title' => 'Client'],
+                        ['title' => 'Service Category'],
+                        ['title' => 'Deal Value'],
                         [
                             'title' => 'Source',
                             'permit' => $pms->show_scam_source
                         ],
                         ['title' => 'Remark'],
-                        ['title' => 'Sales Assignee', 'permit' => $pms->sales_management || $pms->service_access || $pms->drafting_access],
-                        ['title' => 'Sales Status', 'permit' => $pms->sales_access || $pms->service_access || $pms->drafting_access],
-                        ['title' => 'Drafting Assignee', 'permit' => $pms->drafting_management || $pms->service_access],
-                        ['title' => 'Drafting Status', 'permit' => $pms->drafting_access],
+                        ['title' => 'Sales Lead', 'permit' => $pms->sales_management || $pms->service_access || $pms->drafting_access],
+                        ['title' => 'Sales Stage', 'permit' => $pms->sales_access || $pms->service_access || $pms->drafting_access],
+                        ['title' => 'Delivery Lead', 'permit' => $pms->drafting_management || $pms->service_access],
+                        ['title' => 'Delivery Stage', 'permit' => $pms->drafting_access],
                         ['title' => 'State'],
-                        ['title' => 'Service Assignee', 'permit' => $pms->service_management],
+                        ['title' => 'Support Lead', 'permit' => $pms->service_management],
                         ['title' => $scamTableView->getDateHeaderName($user)],
                         ['title' => 'Sales Assigned Date'],
                         ['title' => 'Action'],
@@ -229,7 +229,7 @@
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Scam</h5>
+                        <h5 class="modal-title">Project / Deal</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
@@ -352,7 +352,7 @@
                         `<option value="${user.id}" ${userId && userId == user.id ? 'selected' : ''} ${disableOption ? 'disabled' : ''}>${user.name}</option>`;
                 });
                 const disable = !pms.drafting_management;
-                return `<select class="form-select table-td-select data-select drafting-assignee-select select2" data-drafting-assignee="${userId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Drafting Assignee</option>${options}</select>`;
+                return `<select class="form-select table-td-select data-select drafting-assignee-select select2" data-drafting-assignee="${userId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}><option value>Select Delivery Lead</option>${options}</select>`;
             },
 
             
@@ -387,7 +387,7 @@
                     disable = true;
                 }
 
-                return `<select class="form-select table-td-select drafting-status-select select2" data-drafting-status="${statusId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}>${showNullOption ? `<option value>Select Drafting Status</option>` : ``}${options}</select>`;
+                return `<select class="form-select table-td-select drafting-status-select select2" data-drafting-status="${statusId}" data-scam-id="${scamId}" ${disable ? 'disabled' : ''}>${showNullOption ? `<option value>Select Delivery Stage</option>` : ``}${options}</select>`;
             },
 
 

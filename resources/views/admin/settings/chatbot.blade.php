@@ -13,6 +13,9 @@
                 </h2>
             </div>
             <div class="col-auto ms-auto">
+                <a href="{{ route('admin.settings.chatbot.leads') }}" class="btn btn-outline-primary me-2">
+                    <i class="ti ti-user-search mr-1"></i> View Chatbot Leads
+                </a>
                 <a href="{{ route('admin.chat-sessions.index') }}" class="btn btn-outline-primary">
                     <i class="ti ti-messages mr-1"></i> View Chat Sessions
                 </a>

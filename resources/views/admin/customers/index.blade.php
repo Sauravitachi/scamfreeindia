@@ -24,7 +24,7 @@
                     ['title' => 'Email'],
                     ['title' => 'Country'],
                     ['title' => 'Phone Number'],
-                    ['title' => 'Registerd At'],
+                    ['title' => 'Created At'],
                     ['title' => 'Action'],
                 ],
             ])

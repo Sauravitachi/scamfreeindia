@@ -16,15 +16,15 @@
                 required />
         </div>
         <div class="col-lg-6">
-            <x-admin.input name='slug' label='Scam Status Slug' placeholder='Enter Scam Status Slug' :value="$scamStatus?->slug"
+            <x-admin.input name='slug' label='Stage Slug' placeholder='e.g. discovery_call' :value="$scamStatus?->slug"
                 required />
         </div>
         <div class="col-lg-6">
-            <x-admin.input name='title' label='Scam Status Title' placeholder='Enter Scam Status Title'
+            <x-admin.input name='title' label='Pipeline Stage Title' placeholder='e.g. Discovery Call'
                 :value="$scamStatus?->title" required />
         </div>
         <div class="col-lg-6">
-            <x-admin.select name='type' label='Status Type' class="select2 {{ $scamStatus ? 'keep-disabled' : '' }}" :disabled="!!$scamStatus" required>
+            <x-admin.select name='type' label='Pipeline Track' class="select2 {{ $scamStatus ? 'keep-disabled' : '' }}" :disabled="!!$scamStatus" required>
                 <option value="" selected disabled>Select Type</option>
                 @foreach ($scamStatusTypes as $type)
                     <option value="{{ $type->value }}" @selected($scamStatus && $scamStatus->type == $type)>{{ $type->label() }}</option>
@@ -36,10 +36,10 @@
                 :value="$scamStatus?->notify_after_days" />
         </div>
         <div class="col-lg-6">
-            <x-admin.select name='customer_enquiry_notify_role_id' label='Customer Enquiry Notify To Role' class="select2" :options="$roles->pluck('name', 'id')->toArray()" placeholder="Select Role" :selected="$scamStatus?->customer_enquiry_notify_role_id" />
+            <x-admin.select name='customer_enquiry_notify_role_id' label='Notify Role on Client Enquiry' class="select2" :options="$roles->pluck('name', 'id')->toArray()" placeholder="Select Role" :selected="$scamStatus?->customer_enquiry_notify_role_id" />
         </div>
         <div class="col-lg-6">
-            <x-admin.input type="number" name='cap_scams' label='Cap cases' placeholder='Enter cases count'
+            <x-admin.input type="number" name='cap_scams' label='Max Active Deals' placeholder='Enter deal cap'
                 :value="$scamStatus?->cap_scams" />
         </div>
         <div class="col-lg-6">
@@ -58,7 +58,7 @@
         </div>
         <div class="col-xl-3 col-lg-4 col-md-6">
             <input type="hidden" name="is_scam_type_update_required" value="0" />
-            <x-admin.checkbox name='is_scam_type_update_required' label='Is Scam Type Update Required? (for first status update only)' :checked="!!$scamStatus?->is_scam_type_update_required" />
+            <x-admin.checkbox name='is_scam_type_update_required' label='Require Service Category Update? (first stage update)' :checked="!!$scamStatus?->is_scam_type_update_required" />
         </div>
         <div class="col-xl-3 col-lg-4 col-md-6">
             <input type="hidden" name="is_lock" value="0" />

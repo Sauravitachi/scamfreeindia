@@ -40,7 +40,7 @@
     <div class="row">
         <div class="col-12">
             @php($options = $scamTypes->pluck('title', 'id')->toArray())
-            <x-admin.select name='filter_scam_type_id' label='Scam Type' class="filter-select2" :options="$options" placeholder="Select" />
+            <x-admin.select name='filter_scam_type_id' label='Service Category' class="filter-select2" :options="$options" placeholder="Select" />
         </div>
         <div class="col-12">
             <x-admin.select2-ajax name='filter_scam_source' label='Source' id="filter_scam_source" placeholder='Search Source' :route="route('admin.scam-sources.select-search')" dropdownParent="FilterModule.$filterOffcanvasBody" minimumInputLength="0" paginate />
@@ -70,7 +70,7 @@
 @section('content')
     <div class="row">
         <div class="col-12">
-            <x-admin.alert variant='danger' icon='ti ti-exclamation-circle' message='Leads with error cannot be transferred into clients list. Records must be first fixed by editing.' />
+            <x-admin.alert variant='danger' icon='ti ti-exclamation-circle' message='Leads with validation errors cannot be transferred into the Projects & Deals pipeline. Records must be first fixed by editing.' />
             @include('admin.layouts.components.datatable-header', [
                 'id' => 'users-table',
                 'data' => [
@@ -81,10 +81,10 @@
                     ['title' => 'Email'],
                     ['title' => 'Country'],
                     ['title' => 'Phone Number'],
-                    ['title' => 'Scam Type'],
-                    ['title' => 'Scam Amount'],
-                    ['title' => 'Lead Source'],
-                    ['title' => 'Registerd At'],
+                    ['title' => 'Service Category'],
+                    ['title' => 'Deal Value'],
+                    ['title' => 'Lead Channel'],
+                    ['title' => 'Created At'],
                     ['title' => 'Action'],
                 ],
             ])
@@ -449,7 +449,7 @@
             Popup.askConfirmation({
                 variant: 'danger',
                 icon: 'ti ti-trash',
-                message: `You are about to delete the <strong>scam lead</strong>.<br>If you proceed, you won't be able to revert this.`,
+                message: `You are about to delete the <strong>inbound lead</strong>.<br>If you proceed, you won't be able to revert this.`,
                 onConfirm: async function() {
                     const url = Action.deleteUrl.replace(':id', id);
                     await runAjax({
@@ -470,7 +470,7 @@
             Popup.askConfirmation({
                 variant: 'success',
                 icon: 'ti ti-transfer',
-                message: `You are about to transfer the <strong>scam lead</strong> to main list.`,
+                message: `You are about to transfer the <strong>inbound lead</strong> to main list.`,
                 onConfirm: async function() {
                     const url = Action.transferUrl.replace(':id', id);
                     await runAjax({

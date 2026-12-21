@@ -13,12 +13,12 @@
             <div class="row mb-3">
                 @if ($assigneeType === 'sales')
                     <div class="col-12">
-                        <x-admin.select name='sales_assignee_id' id="sales_assignee_bulk_select" label='Sales Assignee' class="select2" placeholder="Same as current 🟢" />
+                        <x-admin.select name='sales_assignee_id' id="sales_assignee_bulk_select" label='Sales Lead' class="select2" placeholder="Same as current 🟢" />
                     </div>
                 @endif
                 @if ($assigneeType === 'drafting')
                     <div class="col-12">
-                        <x-admin.select name='drafting_assignee_id' id="drafting_assignee_bulk_select" label='Drafting Assignee' class="select2" placeholder="Same as current 🟢" />
+                        <x-admin.select name='drafting_assignee_id' id="drafting_assignee_bulk_select" label='Delivery Lead' class="select2" placeholder="Same as current 🟢" />
                     </div>
                 @endif`
             </div>

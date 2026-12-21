@@ -39,8 +39,8 @@
             <x-admin.select2-ajax name='scam_source_id' label='Source' id="scam_source_id" placeholder='Search Scam Source' :route="route('admin.scam-sources.select-search')" :default="$scamLead?->scamSource ? ['id' => $scamLead?->scamSource->id, 'label' => $scamLead?->scamSource->title] : null" minimumInputLength="0" paginate />
         </div>
         <div class="col-lg-6">
-            <x-admin.select name='scam_type_id' label='Scam Type' class="select2">
-                <option value="" selected disabled>Select Scam Type</option>
+            <x-admin.select name='scam_type_id' label='Service Category' class="select2">
+                <option value="" selected disabled>Select Service Category</option>
                 @foreach ($scamTypes as $scamType)
                     <option value="{{ $scamType->id }}" @selected($scamLead && $scamLead->scam_type_id == $scamType->id)>{{ $scamType->title }}</option>
                 @endforeach

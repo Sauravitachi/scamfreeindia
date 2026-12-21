@@ -32,7 +32,7 @@ class SettingsController extends \App\Foundation\Controller
     public static function middleware(): array
     {
         return [
-            permit(Permission::LOGIN_SETTINGS, only: ['login', 'chatbot', 'updateChatbotSetting']),
+            permit(Permission::LOGIN_SETTINGS, only: ['login', 'chatbot', 'chatbotLeads', 'updateChatbotSetting']),
             permit(Permission::BUSINESS_SETTINGS, only: ['business', 'updateBusinessSetting']),
         ];
     }
@@ -79,6 +79,30 @@ class SettingsController extends \App\Foundation\Controller
         $this->activityLogService->visited('chatbot settings');
 
         return view('admin.settings.chatbot', compact('settings'));
+    }
+
+    public function chatbotLeads(Request $request): View
+    {
+        $activePlatform = in_array($request->query('platform'), [
+            \App\Models\ChatbotLead::PLATFORM_SCAMFREE,
+            \App\Models\ChatbotLead::PLATFORM_VELANTRIO,
+        ], true) ? $request->query('platform') : 'all';
+
+        $counts = [
+            'all' => \App\Models\ChatbotLead::query()->count(),
+            'scamfree' => \App\Models\ChatbotLead::query()->platform(\App\Models\ChatbotLead::PLATFORM_SCAMFREE)->count(),
+            'velantrio' => \App\Models\ChatbotLead::query()->platform(\App\Models\ChatbotLead::PLATFORM_VELANTRIO)->count(),
+        ];
+
+        $leads = \App\Models\ChatbotLead::query()
+            ->when($activePlatform !== 'all', fn ($q) => $q->platform($activePlatform))
+            ->latest()
+            ->paginate(20)
+            ->withQueryString();
+
+        $this->activityLogService->visited('chatbot leads');
+
+        return view('admin.chatbot.index', compact('leads', 'counts', 'activePlatform'));
     }
 
     public function updateChatbotSetting(ChatbotSettingsRequest $request): JsonResponse

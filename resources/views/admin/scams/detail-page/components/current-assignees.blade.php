@@ -27,7 +27,7 @@
                     </tr>
                     <tr>
                         <td class="text-start">
-                            Drafting
+                            Delivery
                         </td>
                         <td class="text-end">
                             @if ($assignee = $scam->draftingAssignee)

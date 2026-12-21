@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamFree India — Technical Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       STRICT TWO-COLOR DESIGN SYSTEM
+       Colors: Deep Navy (#0F172A) & Crisp White (#FFFFFF)
+       All shades, borders, and surfaces derive solely via opacity.
+       ============================================================ */
+    :root {
+      --navy: #0F172A;
+      --white: #FFFFFF;
+
+      --bg: #FFFFFF;
+      --fg: #0F172A;
+      --fg-muted: rgba(15, 23, 42, 0.66);
+      --fg-subtle: rgba(15, 23, 42, 0.46);
+      --surface-1: rgba(15, 23, 42, 0.025);
+      --surface-2: rgba(15, 23, 42, 0.055);
+      --surface-3: rgba(15, 23, 42, 0.09);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.28);
+
+      --inv-bg: #0F172A;
+      --inv-fg: #FFFFFF;
+      --inv-muted: rgba(255, 255, 255, 0.72);
+      --inv-border: rgba(255, 255, 255, 0.16);
+      --inv-surface: rgba(255, 255, 255, 0.07);
+
+      --sidebar-w: 280px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.07);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0F172A;
+      --fg: #FFFFFF;
+      --fg-muted: rgba(255, 255, 255, 0.72);
+      --fg-subtle: rgba(255, 255, 255, 0.48);
+      --surface-1: rgba(255, 255, 255, 0.04);
+      --surface-2: rgba(255, 255, 255, 0.08);
+      --surface-3: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.34);
+
+      --inv-bg: #FFFFFF;
+      --inv-fg: #0F172A;
+      --inv-muted: rgba(15, 23, 42, 0.68);
+      --inv-border: rgba(15, 23, 42, 0.14);
+      --inv-surface: rgba(15, 23, 42, 0.06);
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    ::selection {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s ease;
+    }
+    a:hover { text-decoration-color: var(--fg); }
+
+    code, pre { font-family: var(--font-mono); }
+
+    code {
+      font-size: 0.85em;
+      padding: 0.15em 0.42em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    /* ---------------- Layout ---------------- */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* ---------------- Mobile Bar ---------------- */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 0.98rem;
+    }
+    .menu-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ---------------- Sidebar ---------------- */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 50;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--fg);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-meta h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-meta span {
+      font-size: 0.72rem;
+      color: var(--fg-subtle);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-1);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .nav-search::placeholder { color: var(--fg-subtle); }
+    .nav-search:focus {
+      border-color: var(--fg);
+      background: var(--bg);
+    }
+
+    .nav-group-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+      margin: 2px 0 6px 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--fg-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-link:hover {
+      background: var(--surface-2);
+      color: var(--fg);
+    }
+    .nav-link.active {
+      background: var(--fg);
+      color: var(--bg);
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.55;
+      min-width: 18px;
+    }
+    .nav-link.active .nav-num { opacity: 0.78; }
+
+    .sidebar-actions {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .action-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+    .action-btn.solid {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .action-btn.solid:hover {
+      opacity: 0.88;
+    }
+
+    /* ---------------- Main Content ---------------- */
+    .main {
+      min-width: 0;
+      padding: 36px 48px 90px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ---------------- Hero Banner ---------------- */
+    .hero {
+      position: relative;
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+      border-radius: var(--radius-lg);
+      padding: 52px 48px 40px;
+      overflow: hidden;
+      border: 1px solid var(--inv-border);
+      margin-bottom: 44px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+    html[data-theme="dark"] .hero::before {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+    }
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--inv-border);
+      background: var(--inv-surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--inv-fg);
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .hero-lead {
+      margin: 0 0 34px;
+      max-width: 680px;
+      font-size: 1.05rem;
+      color: var(--inv-muted);
+      line-height: 1.6;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 26px;
+      border-top: 1px solid var(--inv-border);
+    }
+    .stat-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--inv-surface);
+      border: 1px solid var(--inv-border);
+    }
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .stat-label {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--inv-muted);
+      font-weight: 600;
+    }
+
+    /* ---------------- Sections ---------------- */
+    .doc-section {
+      padding-top: 24px;
+      margin-bottom: 58px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--fg);
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .section-sub {
+      margin: -10px 0 22px;
+      color: var(--fg-muted);
+      font-size: 0.96rem;
+      max-width: 780px;
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    p { margin: 0 0 14px; }
+
+    /* ---------------- Cards & Grids ---------------- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+    .card-soft {
+      background: var(--surface-1);
+    }
+    .card-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--fg);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--fg-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .pill.solid {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .pill.outline-dashed {
+      border-style: dashed;
+      color: var(--fg-muted);
+    }
+
+    /* ---------------- Callout ---------------- */
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--fg);
+      background: var(--surface-1);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 15px 18px;
+      margin: 18px 0;
+      font-size: 0.9rem;
+      color: var(--fg-muted);
+    }
+    .callout strong { color: var(--fg); }
+
+    /* ---------------- Diagrams ---------------- */
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-1);
+      padding: 20px;
+      margin: 18px 0 26px;
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--fg-subtle);
+    }
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 720px;
+    }
+
+    /* ---------------- Tables ---------------- */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin: 14px 0 24px;
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.87rem;
+    }
+    thead {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    th {
+      padding: 11px 15px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--border);
+      color: var(--fg-muted);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-1); }
+    td strong { color: var(--fg); }
+
+    /* ---------------- Filter Bars ---------------- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .filter-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg-muted);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover {
+      color: var(--fg);
+      background: var(--surface-2);
+    }
+    .filter-btn.active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    /* ---------------- Lists ---------------- */
+    .clean-list {
+      margin: 10px 0 16px;
+      padding-left: 18px;
+      color: var(--fg-muted);
+      font-size: 0.91rem;
+    }
+    .clean-list li { margin-bottom: 7px; }
+    .clean-list strong { color: var(--fg); }
+
+    /* ---------------- Code Blocks ---------------- */
+    .code-wrap {
+      position: relative;
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--inv-border);
+      margin: 14px 0 22px;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--inv-border);
+      background: var(--inv-surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--inv-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .copy-btn {
+      border: 1px solid var(--inv-border);
+      background: transparent;
+      color: var(--inv-fg);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: var(--inv-fg);
+      color: var(--inv-bg);
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    /* ---------------- Audit Accordion ---------------- */
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audit-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .audit-item[open] {
+      border-color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .audit-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .audit-item summary::-webkit-details-marker { display: none; }
+    .audit-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .audit-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-subtle);
+      min-width: 24px;
+    }
+    .audit-title {
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .audit-plus {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--fg-subtle);
+      transition: transform 0.2s ease;
+    }
+    .audit-item[open] .audit-plus { transform: rotate(45deg); color: var(--fg); }
+    .audit-body {
+      padding: 0 18px 16px 54px;
+      font-size: 0.89rem;
+      color: var(--fg-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .audit-file {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--fg);
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* ---------------- Timeline / Schedule ---------------- */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+    .time-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: var(--surface-1);
+    }
+    .time-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .time-card h4 { margin: 0 0 6px; font-size: 0.94rem; }
+    .time-card p { margin: 0; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ---------------- Footer ---------------- */
+    .doc-footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--fg-subtle);
+      font-family: var(--font-mono);
+    }
+
+    /* ---------------- Hidden utility ---------------- */
+    .hidden { display: none !important; }
+
+    /* ---------------- Responsive ---------------- */
+    @media (max-width: 1080px) {
+      .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-3, .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main { padding: 28px 28px 72px; }
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 285px;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .hero { padding: 34px 24px 28px; }
+      .grid-2, .grid-3, .timeline { grid-template-columns: 1fr; }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main { padding: 20px 18px 60px; }
+    }
+
+    /* ---------------- Print / PDF Export ---------------- */
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10pt;
+      }
+      .sidebar, .mobile-bar, .filter-bar, .copy-btn { display: none !important; }
+      .layout { display: block; }
+      .main { max-width: 100%; padding: 0; }
+      .hero {
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+      }
+      .card, .diagram-box, .table-wrap, .audit-item, .time-card, .code-wrap {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .doc-section { page-break-inside: auto; margin-bottom: 28px; }
+      details.audit-item { display: block !important; }
+      details.audit-item .audit-body { display: block !important; }
+      .code-wrap {
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .diagram-box svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Header -->
+  <div class="mobile-bar">
+    <div class="mobile-brand">
+      <div class="brand-mark" style="width:30px;height:30px;font-size:0.76rem;">SF</div>
+      <span>ScamFree India Docs</span>
+    </div>
+    <button class="menu-btn" id="menuToggle">Menu</button>
+  </div>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">SF</div>
+        <div class="brand-meta">
+          <h2>ScamFree India</h2>
+          <span>Architecture Blueprint</span>
+        </div>
+      </div>
+
+      <input type="search" class="nav-search" id="navSearch" placeholder="Filter sections..." aria-label="Filter sections" />
+
+      <nav aria-label="Documentation sections">
+        <div class="nav-group-label">Contents</div>
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link active" href="#overview"><span class="nav-num">01</span>Project Overview</a></li>
+          <li><a class="nav-link" href="#architecture"><span class="nav-num">02</span>Architecture &amp; Stack</a></li>
+          <li><a class="nav-link" href="#structure"><span class="nav-num">03</span>Repository Structure</a></li>
+          <li><a class="nav-link" href="#workflows"><span class="nav-num">04</span>Core Workflows</a></li>
+          <li><a class="nav-link" href="#database"><span class="nav-num">05</span>Database Schema</a></li>
+          <li><a class="nav-link" href="#api"><span class="nav-num">06</span>Routing &amp; API Reference</a></li>
+          <li><a class="nav-link" href="#security"><span class="nav-num">07</span>Auth, Security &amp; RBAC</a></li>
+          <li><a class="nav-link" href="#integrations"><span class="nav-num">08</span>Integrations &amp; Jobs</a></li>
+          <li><a class="nav-link" href="#audit"><span class="nav-num">09</span>Audit &amp; Tech Debt</a></li>
+          <li><a class="nav-link" href="#setup"><span class="nav-num">10</span>Local Setup Guide</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button class="action-btn" id="themeToggle" title="Invert Navy / White">Invert Theme</button>
+        <button class="action-btn solid" onclick="window.print()" title="Export to PDF">Print / PDF</button>
+      </div>
+    </aside>
+
+    <!-- Main Document -->
+    <main class="main">
+
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            Laravel 12 &middot; Technical &amp; Human-Readable Spec &middot; Dec 2026
+          </div>
+          <h1>ScamFree India<br />Project Documentation</h1>
+          <p class="hero-lead">
+            A clear, executive-friendly technical blueprint for the ScamFree India Case Management &amp; Lead Intake CRM — explaining how leads become cases, how teams collaborate in real time, and where engineering attention is needed next.
+          </p>
+          <div class="stat-strip">
+            <div class="stat-item"><div class="stat-val">52</div><div class="stat-label">Eloquent Models</div></div>
+            <div class="stat-item"><div class="stat-val">36</div><div class="stat-label">Admin Controllers</div></div>
+            <div class="stat-item"><div class="stat-val">9</div><div class="stat-label">API Controllers</div></div>
+            <div class="stat-item"><div class="stat-val">34</div><div class="stat-label">Services</div></div>
+            <div class="stat-item"><div class="stat-val">63</div><div class="stat-label">Migrations</div></div>
+            <div class="stat-item"><div class="stat-val">2</div><div class="stat-label">Livewire Modules</div></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 01 OVERVIEW -->
+      <section class="doc-section" id="overview">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 01</span>
+            <h2>Project Overview</h2>
+          </div>
+          <span class="pill">Executive Summary</span>
+        </div>
+        <p class="section-sub">
+          <strong>ScamFree India</strong> is the central operations platform built to support victims of financial fraud, cybercrime, stock market and advisory scams, and legal disputes. Every lead, call update, document, escalation, and customer enquiry runs through this single Laravel 12 application.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-index">1</div>
+            <h4>Multi-Channel Intake</h4>
+            <p>Captures leads from websites, a self-hosted WhatsApp bot, AI chatbots, social media webhooks, and chunked bulk Excel uploads.</p>
+          </div>
+          <div class="card">
+            <div class="card-index">2</div>
+            <h4>Structured Case Pipeline</h4>
+            <p>Converts verified leads into tracked <code>Scam</code> cases (<code>track_id = 100000 + id</code>) moving across Sales, Drafting, and Service teams.</p>
+          </div>
+          <div class="card">
+            <div class="card-index">3</div>
+            <h4>Accountability &amp; Rules</h4>
+            <p>Enforces status transition rules, file requirements, approval gates, freeze thresholds, and nightly auto-unassignment jobs.</p>
+          </div>
+          <div class="card">
+            <div class="card-index">4</div>
+            <h4>Customer Self-Service</h4>
+            <p>Dedicated OTP-based portal allowing existing victims to check progress and raise enquiries directly to assigned managers.</p>
+          </div>
+          <div class="card">
+            <div class="card-index">5</div>
+            <h4>Real-Time Team Chat</h4>
+            <p>Built-in Livewire messaging, file/sticker sharing, unread counts, and Jitsi audio/video call signaling over Laravel Reverb.</p>
+          </div>
+          <div class="card">
+            <div class="card-index">6</div>
+            <h4>Shared Brand Modules</h4>
+            <p>Houses Lawyers, Specializations, Blogs, App UI Data, VLTrading leads, Astrologer consultations, and a Velantrio chatbot endpoint.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 ARCHITECTURE & STACK -->
+      <section class="doc-section" id="architecture">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 02</span>
+            <h2>System Architecture &amp; Tech Stack</h2>
+          </div>
+          <span class="pill">System Blueprint</span>
+        </div>
+        <p class="section-sub">
+          All external channels converge into the Laravel 12 core, which separates business logic into Actions, Services, and Observers while offloading real-time chat to Reverb and async messaging to queues.
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">
+            <span>Fig 01 &mdash; High-Level Architecture Diagram</span>
+            <span>Strict Two-Color Vector Schematic</span>
+          </div>
+          <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScamFree India System Architecture">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g fill="none" stroke="currentColor" style="color: var(--fg);">
+              <!-- Column labels -->
+              <g font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="currentColor" stroke="none" opacity="0.55">
+                <text x="15" y="20">01. INTAKE CHANNELS</text>
+                <text x="275" y="20">02. LARAVEL 12 CORE</text>
+                <text x="640" y="20">03. DATA &amp; EXTERNAL</text>
+              </g>
+
+              <!-- Intake boxes -->
+              <rect x="15" y="38" width="195" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="15" y="96" width="195" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="15" y="154" width="195" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="15" y="212" width="195" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="15" y="270" width="195" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+
+              <g font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="currentColor" stroke="none">
+                <text x="31" y="59">Public Web &amp; Apps</text>
+                <text x="31" y="117">WhatsApp Bot (Node.js)</text>
+                <text x="31" y="175">Social Media Webhook</text>
+                <text x="31" y="233">AI Chatbot Visitors</text>
+                <text x="31" y="291">Bulk Excel Imports</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" stroke="none" opacity="0.6">
+                <text x="31" y="73">REST /api/*</text>
+                <text x="31" y="131">whatsapp-web.js</text>
+                <text x="31" y="189">POST /webhook/social-media</text>
+                <text x="31" y="247">/api/chat/ask, /chat</text>
+                <text x="31" y="305">Livewire chunk uploader</text>
+              </g>
+
+              <!-- Core container -->
+              <rect x="270" y="38" width="305" height="276" rx="12" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.5" />
+              <text x="290" y="64" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="var(--bg)" stroke="none">Application Runtime (PHP 8.2+)</text>
+
+              <rect x="290" y="80" width="128" height="48" rx="7" fill="var(--bg)" stroke="none" />
+              <rect x="428" y="80" width="128" height="48" rx="7" fill="var(--bg)" stroke="none" />
+              <rect x="290" y="140" width="266" height="46" rx="7" fill="var(--bg)" stroke="none" />
+              <rect x="290" y="198" width="128" height="46" rx="7" fill="var(--bg)" stroke="none" />
+              <rect x="428" y="198" width="128" height="46" rx="7" fill="var(--bg)" stroke="none" />
+              <rect x="290" y="256" width="266" height="42" rx="7" fill="var(--bg)" fill-opacity="0.14" stroke="var(--bg)" stroke-opacity="0.4" stroke-width="1" />
+
+              <g font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="var(--fg)" stroke="none" text-anchor="middle">
+                <text x="354" y="101">Admin CRM</text>
+                <text x="492" y="101">Customer Portal</text>
+                <text x="423" y="160">Actions &middot; Services &middot; Observers</text>
+                <text x="354" y="219">REST API &amp; Hooks</text>
+                <text x="492" y="219">Livewire 3 UI</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="9" fill="var(--fg)" stroke="none" opacity="0.62" text-anchor="middle">
+                <text x="354" y="116">scamfreeindia.com</text>
+                <text x="492" y="116">user.scamfreeindia.com</text>
+                <text x="423" y="175">Business Rules &middot; Deduplication &middot; RBAC</text>
+                <text x="354" y="233">Sanctum / CSRF</text>
+                <text x="492" y="233">Chat &amp; ExcelImport</text>
+              </g>
+              <text x="423" y="281" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="var(--bg)" stroke="none" text-anchor="middle">Queue Worker &middot; Daily Scheduler (00:00 / 09:30 / 20:00)</text>
+
+              <!-- Data & External boxes -->
+              <rect x="640" y="38" width="265" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="640" y="96" width="265" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="640" y="154" width="265" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="640" y="212" width="265" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="640" y="270" width="265" height="44" rx="8" fill="var(--bg)" stroke-width="1.4" />
+
+              <g font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="currentColor" stroke="none">
+                <text x="656" y="59">MySQL Database</text>
+                <text x="656" y="117">Laravel Reverb (WebSockets)</text>
+                <text x="656" y="175">Google Gemini API</text>
+                <text x="656" y="233">WATI WhatsApp &amp; MSG91 SMS</text>
+                <text x="656" y="291">Storage &amp; Jitsi Meet</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" stroke="none" opacity="0.6">
+                <text x="656" y="73">63 migrations &middot; Asia/Kolkata</text>
+                <text x="656" y="131">Private channels &middot; Echo</text>
+                <text x="656" y="189">Structured JSON intake</text>
+                <text x="656" y="247">Templates &amp; OTP (see Audit)</text>
+                <text x="656" y="305">Uploads &middot; Call rooms</text>
+              </g>
+
+              <!-- Arrows Left to Center -->
+              <g stroke-width="1.3" marker-end="url(#arr)">
+                <line x1="210" y1="60" x2="266" y2="60" />
+                <line x1="210" y1="118" x2="266" y2="118" />
+                <line x1="210" y1="176" x2="266" y2="176" />
+                <line x1="210" y1="234" x2="266" y2="234" />
+                <line x1="210" y1="292" x2="266" y2="292" />
+              </g>
+              <!-- Arrows Center to Right -->
+              <g stroke-width="1.3" marker-end="url(#arr)">
+                <line x1="575" y1="60" x2="636" y2="60" />
+                <line x1="575" y1="118" x2="636" y2="118" />
+                <line x1="575" y1="176" x2="636" y2="176" />
+                <line x1="575" y1="234" x2="636" y2="234" />
+                <line x1="575" y1="292" x2="636" y2="292" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technologies &amp; Key Packages</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Backend</strong></td>
+                <td><code>PHP ^8.2</code>, <code>laravel/framework ^12.0</code></td>
+                <td>Core framework, routing, ORM, queues, scheduler</td>
+              </tr>
+              <tr>
+                <td><strong>Database</strong></td>
+                <td>MySQL (timezone <code>Asia/Kolkata</code>)</td>
+                <td>Relational data store, 63 migrations, jobs &amp; sessions</td>
+              </tr>
+              <tr>
+                <td><strong>Realtime</strong></td>
+                <td><code>laravel/reverb ^1.0</code>, <code>laravel-echo ^2.3.4</code>, <code>pusher-js</code></td>
+                <td>Private WebSocket channels for chat &amp; video call signaling</td>
+              </tr>
+              <tr>
+                <td><strong>Frontend UI</strong></td>
+                <td><code>livewire/livewire ^3.7</code>, Blade, Tailwind CSS v4, Vite 7</td>
+                <td>Interactive CRM interface, chat window, Excel importer</td>
+              </tr>
+              <tr>
+                <td><strong>Data &amp; Forms</strong></td>
+                <td><code>yajra/laravel-datatables-oracle</code>, <code>proengsoft/laravel-jsvalidation</code>, <code>maatwebsite/excel</code></td>
+                <td>Server-side tables, validation sync, spreadsheet import/export</td>
+              </tr>
+              <tr>
+                <td><strong>Auth &amp; Audit</strong></td>
+                <td><code>laravel/sanctum</code>, <code>spatie/laravel-permission</code>, <code>spatie/laravel-activitylog</code></td>
+                <td>API tokens, RBAC roles/permissions, full activity trails</td>
+              </tr>
+              <tr>
+                <td><strong>Observability</strong></td>
+                <td><code>laravel/pulse</code>, <code>laravel/telescope</code>, <code>laravel/pail</code></td>
+                <td>Metrics, request/job tracing, live log streaming</td>
+              </tr>
+              <tr>
+                <td><strong>Bot Sidecar</strong></td>
+                <td>Node.js, <code>whatsapp-web.js</code>, Puppeteer, <code>axios</code>, <code>qrcode-terminal</code></td>
+                <td>Headless WhatsApp Web listener forwarding leads to Laravel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03 REPOSITORY STRUCTURE -->
+      <section class="doc-section" id="structure">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 03</span>
+            <h2>Repository Structure</h2>
+          </div>
+          <span class="pill">Code Organization</span>
+        </div>
+        <p class="section-sub">
+          The codebase follows a clean service-oriented Laravel structure — separating HTTP handling from reusable domain actions, DTOs, filters, and observers.
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>Directory Map</span>
+            <button class="copy-btn" data-copy>Copy</button>
+          </div>
+<pre>scamfreeindia/
+├── app/
+│   ├── Actions/           # Single-purpose workflows (assign, unassign, freeze, recycle, import)
+│   ├── Console/Commands/  # scams:unassign, users:update-status, TestSocialMediaWebhook
+│   ├── Constants/         # Backed enums: Role, Permission (110+), Setting, ActivityEvent
+│   ├── DTO/               # Typed objects: DashboardStats, LoginPermit, DatetimeRange, Toast
+│   ├── Enums/             # Domain enums: ScamStatusType, EscalationStatus, WatiTemplateName
+│   ├── Events/            # Broadcast events: MessageSent, CallSignal
+│   ├── Filters/           # Query filters: ScamFilter, CustomerEnquiryFilter
+│   ├── Http/Controllers/  # Admin (36), Api (9), Customer (2), Webhook/, Webhooks/, ChatbotController
+│   ├── Http/Middleware/   # AdminAccessMiddleware, CustomerAuth/Guest, DisableBrowserCacheStore
+│   ├── Jobs/              # SendOtpToCustomer, SendAssignMessageToCustomer
+│   ├── Libraries/         # WatiWhatsapp, Sms (MSG91), AdminMenu
+│   ├── Livewire/          # ChatWindow (realtime chat + Jitsi), ExcelImport (chunked uploader)
+│   ├── Models/            # 52 Eloquent models (+ Scopes/NonRecycledScope)
+│   ├── Observers/         # ScamLeadObserver (shared across 3 lead models), ScamRegistrationObserver
+│   ├── Services/          # 34 business logic classes (ScamService, ChatbotService, etc.)
+│   └── View/              # AdminSidebar builder &amp; ScamTable helper
+├── bootstrap/app.php      # Routing setup, Spatie aliases, webhook/* CSRF bypass
+├── database/              # 63 migrations &amp; 14 seeders
+├── routes/                # web.php, admin.php, customer.php, api.php, console.php, channels.php
+├── tests/                 # Pest suite (currently minimal coverage)
+└── whatsapp-bot/          # Standalone Node.js WhatsApp Web bot</pre>
+        </div>
+      </section>
+
+      <!-- 04 CORE WORKFLOWS -->
+      <section class="doc-section" id="workflows">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 04</span>
+            <h2>Core Domains &amp; Business Workflows</h2>
+          </div>
+          <span class="pill">End-to-End Flows</span>
+        </div>
+
+        <h3>4.1 Lead-to-Case Lifecycle</h3>
+        <p class="section-sub" style="margin-top:0;">
+          Every inbound lead passes through normalization, bypass filtering, and duplicate checks before staff convert it into a tracked multi-stage <code>Scam</code> case.
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">
+            <span>Fig 02 &mdash; Lead Intake to Case Closure Flow</span>
+            <span>Automated Rules &amp; Handoffs</span>
+          </div>
+          <svg viewBox="0 0 920 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lead to Case Lifecycle">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g fill="none" stroke="currentColor" style="color: var(--fg);">
+              <!-- Row 1 main flow -->
+              <rect x="12" y="28" width="128" height="58" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="174" y="28" width="136" height="58" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="344" y="28" width="138" height="58" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="516" y="28" width="122" height="58" rx="8" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4" />
+              <rect x="672" y="28" width="114" height="58" rx="8" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4" />
+              <rect x="818" y="28" width="90" height="58" rx="8" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4" />
+
+              <g font-family="Inter, sans-serif" font-size="11.2" font-weight="700" text-anchor="middle" stroke="none">
+                <text x="76" y="53" fill="currentColor">Inbound Lead</text>
+                <text x="242" y="53" fill="currentColor">ScamLeadObserver</text>
+                <text x="413" y="53" fill="currentColor">Admin Transfer</text>
+                <text x="577" y="53" fill="var(--bg)">Sales Stage</text>
+                <text x="729" y="53" fill="var(--bg)">Drafting Stage</text>
+                <text x="863" y="53" fill="var(--bg)">Closure</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="8.7" text-anchor="middle" stroke="none">
+                <text x="76" y="70" fill="currentColor" opacity="0.62">Web / WA / Bot / XLS</text>
+                <text x="242" y="70" fill="currentColor" opacity="0.62">Sanitize + Dedupe</text>
+                <text x="413" y="70" fill="currentColor" opacity="0.62">track_id = 100k + id</text>
+                <text x="577" y="70" fill="var(--bg)" opacity="0.72">Registered (ID 6)</text>
+                <text x="729" y="70" fill="var(--bg)" opacity="0.72">Call &rarr; Progress</text>
+                <text x="863" y="70" fill="var(--bg)" opacity="0.72">Locked / Capped</text>
+              </g>
+
+              <!-- Main arrows -->
+              <g stroke-width="1.4" marker-end="url(#arr2)">
+                <line x1="140" y1="57" x2="170" y2="57" />
+                <line x1="310" y1="57" x2="340" y2="57" />
+                <line x1="482" y1="57" x2="512" y2="57" />
+                <line x1="638" y1="57" x2="668" y2="57" />
+                <line x1="786" y1="57" x2="814" y2="57" />
+              </g>
+
+              <!-- Branch down boxes -->
+              <rect x="12" y="132" width="160" height="50" rx="8" fill="var(--surface-2)" stroke-dasharray="4 3" stroke-width="1.2" />
+              <rect x="200" y="132" width="210" height="50" rx="8" fill="var(--surface-2)" stroke-width="1.2" />
+              <rect x="516" y="132" width="392" height="50" rx="8" fill="var(--surface-2)" stroke-width="1.2" />
+
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">
+                <text x="92" y="154">Bypassed Phone Filter</text>
+                <text x="305" y="154">Existing Customer (WhatsApp)</text>
+                <text x="712" y="154">Nightly Accountability: Freeze &amp; Auto-Unassign Rules</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="8.6" text-anchor="middle" fill="currentColor" opacity="0.62" stroke="none">
+                <text x="92" y="170">Silently ignored via config</text>
+                <text x="305" y="170">Logs CustomerEnquiry &amp; notifies staff</text>
+                <text x="712" y="170">1-day no-status &bull; Status day limit &bull; 30-day Hold (+2d alert)</text>
+              </g>
+
+              <g stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr2)">
+                <line x1="76" y1="86" x2="76" y2="128" />
+                <line x1="242" y1="86" x2="275" y2="128" />
+                <line x1="577" y1="86" x2="577" y2="128" />
+                <line x1="729" y1="86" x2="729" y2="128" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-soft">
+            <h4>Three Inherited Lead Models</h4>
+            <p><code>ScamLead</code> (general), <code>LawyerLead</code> (extends <code>ScamLead</code> + <code>ProblemType</code> &amp; <code>Lawyer</code>), and <code>VltradingLead</code> (extends <code>ScamLead</code>) all share <code>ScamLeadObserver</code> for phone normalization, stripping <code>{{name}}</code>/<code>{{full_name}}</code> placeholders, and duplicate syncing.</p>
+          </div>
+          <div class="card card-soft">
+            <h4>Chunked Excel Importer</h4>
+            <p><code>Livewire\ExcelImport</code> parses Facebook phone strings (<code>p:+91...</code>), shorthand loss amounts (<code>100k</code>, <code>1m</code>, <code>2l</code>), supports inline modal editing of faulty rows, caches datasets for 30 minutes, and imports inside DB transactions (100/200-row chunks).</p>
+          </div>
+          <div class="card card-soft">
+            <h4>Customer Portal (OTP Auth)</h4>
+            <p>Served at <code>user.scamfreeindia.com</code> via a custom <code>CustomerAuth</code> facade storing <code>customer_id</code> in session. Issues 4-digit OTPs (60-minute expiry) linked to the browser session for login and raising follow-up enquiries.</p>
+          </div>
+          <div class="card card-soft">
+            <h4>Real-Time Chat &amp; Video Calls</h4>
+            <p><code>Livewire\ChatWindow</code> + Laravel Reverb private channels (<code>conversation.{id}</code>). Supports text, stickers, and 10 MB attachments plus Jitsi room call signaling (<code>NexusCall_{id}_{timestamp}</code>) via <code>CallSignal</code>.</p>
+          </div>
+        </div>
+
+        <h3>4.2 Dual AI Chatbot Architecture</h3>
+        <div class="callout">
+          <strong>Important Distinction:</strong> The repository contains <strong>two separate Gemini-powered chatbot endpoints</strong> serving different brands while writing to the same <code>chat_sessions</code> table.
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill solid" style="margin-bottom:10px;">POST /api/chat/ask</span>
+            <h4>ScamFree India Legal Intake Bot</h4>
+            <p>Handled by <code>ChatApiController</code> &rarr; <code>ChatbotService</code>. Fully DB-configurable (<code>settings.tag = 'chatbot'</code>), bilingual (<code>en</code> / <code>hi</code>), auto-detects Indian 10-digit phones to create/link <code>ScamLead</code>, and includes a keyword-based fallback when Gemini is offline.</p>
+          </div>
+          <div class="card">
+            <span class="pill" style="margin-bottom:10px;">POST /api/chat &middot; /chatbot</span>
+            <h4>Velantrio Ventures Lead Bot</h4>
+            <p>Handled by <code>ChatbotController</code> using Gemini structured JSON output (<code>responseSchema</code>). Prompt is hardcoded for <strong>Velantrio Ventures (velantrio.com)</strong> and saves leads to <code>chatbot_leads</code> with a 2-hour duplicate guard.</p>
+          </div>
+        </div>
+
+        <h3>4.3 Daily Scheduler (<code>routes/console.php</code>)</h3>
+        <div class="timeline">
+          <div class="time-card">
+            <span class="time-badge">00:00 DAILY</span>
+            <h4>Nightly Unassign</h4>
+            <p>Runs <code>UnassignScamsWithStatus</code> and <code>UnassignEnquiriesWithStatus</code>. Enforces status day limits, 1-day no-status rule, and 1-month Sales Hold expiry with 2-day advance reminders.</p>
+          </div>
+          <div class="time-card">
+            <span class="time-badge">09:30 DAILY</span>
+            <h4>Office Hours Start</h4>
+            <p>Executes <code>users:update-status active</code> to automatically reactivate all non-Super Admin staff accounts for the workday.</p>
+          </div>
+          <div class="time-card">
+            <span class="time-badge">20:00 DAILY</span>
+            <h4>Office Hours End</h4>
+            <p>Executes <code>users:update-status inactive</code> to lock out non-Super Admin accounts outside operating hours.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 DATABASE SCHEMA -->
+      <section class="doc-section" id="database">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 05</span>
+            <h2>Database Schema Overview</h2>
+          </div>
+          <span class="pill">63 Migrations</span>
+        </div>
+        <p class="section-sub">
+          Tables are organized across 7 functional domains. Note that recycled <code>Scam</code> cases are hidden globally by <code>NonRecycledScope</code>, and <code>sub_admin_id</code> is stored in <code>user_preferences</code> rather than directly on <code>users</code>.
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">
+            <span>Fig 03 &mdash; Core Entity Relationship Blueprint</span>
+            <span>Primary CRM Tables</span>
+          </div>
+          <svg viewBox="0 0 920 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Entity Relationship Diagram">
+            <g fill="none" stroke="currentColor" style="color: var(--fg);">
+              <!-- Boxes -->
+              <rect x="20" y="24" width="165" height="66" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="20" y="138" width="165" height="66" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="295" y="68" width="210" height="96" rx="10" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.6" />
+              <rect x="615" y="20" width="280" height="58" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="615" y="96" width="280" height="58" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="615" y="172" width="280" height="58" rx="8" fill="var(--bg)" stroke-width="1.4" />
+              <rect x="295" y="198" width="210" height="52" rx="8" fill="var(--surface-2)" stroke-width="1.3" />
+
+              <!-- Connector lines -->
+              <line x1="185" y1="57" x2="295" y2="95" stroke-width="1.3" />
+              <line x1="185" y1="171" x2="295" y2="136" stroke-width="1.3" />
+              <line x1="102" y1="90" x2="102" y2="138" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="505" y1="94" x2="615" y2="49" stroke-width="1.3" />
+              <line x1="505" y1="116" x2="615" y2="125" stroke-width="1.3" />
+              <line x1="505" y1="138" x2="615" y2="201" stroke-width="1.3" />
+              <line x1="400" y1="164" x2="400" y2="198" stroke-width="1.3" />
+
+              <!-- Labels -->
+              <g font-family="Inter, sans-serif" font-size="12" font-weight="800" stroke="none">
+                <text x="36" y="48" fill="currentColor">customers</text>
+                <text x="36" y="162" fill="currentColor">scam_leads</text>
+                <text x="313" y="96" fill="var(--bg)" font-size="13.5">scams (core case)</text>
+                <text x="633" y="44" fill="currentColor">scam_status_records</text>
+                <text x="633" y="120" fill="currentColor">users &amp; roles</text>
+                <text x="633" y="196" fill="currentColor">escalations &amp; chats</text>
+                <text x="313" y="220" fill="currentColor">chat_sessions / messages</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="9.2" stroke="none">
+                <text x="36" y="66" fill="currentColor" opacity="0.65">1:N scams &middot; 1:N enquiries</text>
+                <text x="36" y="79" fill="currentColor" opacity="0.55">track_id, phone, state</text>
+                <text x="36" y="180" fill="currentColor" opacity="0.65">existing_customer_id</text>
+                <text x="36" y="193" fill="currentColor" opacity="0.55">+ lawyer / vltrading leads</text>
+                <text x="313" y="116" fill="var(--bg)" opacity="0.82">track_id, scam_amount, is_duplicate</text>
+                <text x="313" y="132" fill="var(--bg)" opacity="0.72">sales / drafting / service / sub_admin</text>
+                <text x="313" y="148" fill="var(--bg)" opacity="0.72">status_record_id, recycled_at</text>
+                <text x="633" y="61" fill="currentColor" opacity="0.65">history, transitions, ringing_count</text>
+                <text x="633" y="137" fill="currentColor" opacity="0.65">Spatie RBAC, allowed_ips, targets</text>
+                <text x="633" y="213" fill="currentColor" opacity="0.65">internal threads &amp; audit activities</text>
+                <text x="313" y="236" fill="currentColor" opacity="0.65">linked via scam_lead_id</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Domain Group</th>
+                <th>Database Tables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Users, Auth &amp; RBAC</strong></td><td><code>users</code>, <code>sessions</code>, <code>password_reset_tokens</code>, <code>personal_access_tokens</code>, <code>roles</code> (+ <code>allowed_ips</code>), <code>permissions</code>, <code>user_preferences</code>, <code>user_sales_targets</code></td></tr>
+              <tr><td><strong>Core Cases &amp; Lifecycle</strong></td><td><code>scams</code>, <code>scam_statuses</code>, <code>scam_status_update_fields</code>, <code>status_transitions</code>, <code>scam_status_records</code>, <code>scam_assignee_records</code>, <code>scam_status_unassign_records</code>, <code>scam_activities</code>, <code>scam_files</code>, <code>uploaded_files</code>, <code>scam_registrations</code>, <code>scam_registration_amounts</code></td></tr>
+              <tr><td><strong>Auto-Assign &amp; Freeze</strong></td><td><code>auto_scam_assign_records</code>, <code>scam_auto_assign_scams</code>, <code>missed_auto_scam_assign_records</code>, <code>user_scam_status_freezes</code>, <code>customer_enquiry_freezes</code></td></tr>
+              <tr><td><strong>Customers &amp; Enquiries</strong></td><td><code>customers</code>, <code>otps</code>, <code>customer_enquiries</code>, <code>customer_enquiry_status_records</code>, <code>customer_scam_proofs</code>, <code>escalations</code>, <code>escalation_chats</code></td></tr>
+              <tr><td><strong>Leads &amp; Chat</strong></td><td><code>scam_leads</code>, <code>lawyer_leads</code>, <code>vltrading_leads</code>, <code>chat_sessions</code>, <code>chat_messages</code>, <code>chatbot_leads</code>, <code>conversations</code>, <code>conversation_participants</code>, <code>messages</code></td></tr>
+              <tr><td><strong>Master &amp; CMS Data</strong></td><td><code>scam_types</code>, <code>scam_sources</code>, <code>states</code>, <code>laywers</code> <em>(typo)</em>, <code>problem_types</code>, <code>blogs</code>, <code>app_ui_data</code>, <code>contact_messages</code>, <code>astrologer_consultations</code>, <code>settings</code></td></tr>
+              <tr><td><strong>System &amp; Observability</strong></td><td><code>activity_log</code>, <code>notifications</code>, <code>whatsapp_message_logs</code>, <code>jobs</code>, <code>failed_jobs</code>, <code>cache</code>, <code>telescope_entries*</code>, <code>pulse_*</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 06 ROUTING & API -->
+      <section class="doc-section" id="api">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 06</span>
+            <h2>Routing &amp; API Reference</h2>
+          </div>
+          <span class="pill">Interactive Filter</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Route File</th><th>Production Host</th><th>Non-Production</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>routes/admin.php</code></td><td><code>scamfreeindia.com</code></td><td><code>/admin/*</code> prefix</td></tr>
+              <tr><td><code>routes/customer.php</code></td><td><code>user.scamfreeindia.com</code></td><td>No prefix (overlaps <code>/</code>)</td></tr>
+              <tr><td><code>routes/web.php</code></td><td>Default host (<code>/</code>, <code>/webhook/social-media</code>)</td><td>Default host</td></tr>
+              <tr><td><code>routes/api.php</code></td><td><code>/api/*</code></td><td><code>/api/*</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="filter-bar" id="apiFilters">
+          <button class="filter-btn active" data-filter="all">All Endpoints</button>
+          <button class="filter-btn" data-filter="lead">Lead Intake</button>
+          <button class="filter-btn" data-filter="chat">AI Chatbot</button>
+          <button class="filter-btn" data-filter="content">Content &amp; Directory</button>
+          <button class="filter-btn" data-filter="auth">Authenticated</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="apiTable">
+            <thead>
+              <tr><th>Method &amp; Endpoint</th><th>Controller</th><th>Middleware</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr data-cat="auth"><td><code>GET /api/user</code></td><td>Closure</td><td><span class="pill solid">auth:sanctum</span></td><td>Returns current authenticated user</td></tr>
+              <tr data-cat="auth"><td><code>GET /api/scam-status-report</code></td><td><code>Api\ScamStatusReportController@index</code></td><td><span class="pill solid">web, auth</span></td><td>Status transition report (see Audit #2)</td></tr>
+              <tr data-cat="lead"><td><code>POST /api/whatsapp/lead</code></td><td><code>Api\WhatsAppLeadController@store</code></td><td><span class="pill outline-dashed">Public</span></td><td>WhatsApp bot lead / repeat enquiry</td></tr>
+              <tr data-cat="lead"><td><code>POST /api/scam/lead</code></td><td><code>Api\ScamLeadController@store</code></td><td><span class="pill outline-dashed">Public</span></td><td>Submit general scam lead</td></tr>
+              <tr data-cat="lead"><td><code>POST /api/lawyer/lead</code></td><td><code>Api\LawyerController@create</code></td><td><span class="pill outline-dashed">Public</span></td><td>Lawyer booking (auto-creates ProblemType)</td></tr>
+              <tr data-cat="lead"><td><code>POST /api/vltrading/lead</code></td><td><code>Api\VltradingController@store</code></td><td><span class="pill outline-dashed">Public</span></td><td>VLTrading consultation lead</td></tr>
+              <tr data-cat="lead"><td><code>POST /api/contact</code></td><td><code>Api\ContactController@store</code></td><td><span class="pill outline-dashed">Public</span></td><td>Contact form submission + email</td></tr>
+              <tr data-cat="lead"><td><code>POST /api/astrologer/consult</code></td><td><code>Api\AstrologerConsultationController@store</code></td><td><span class="pill outline-dashed">Public</span></td><td>Astrologer consultation intake</td></tr>
+              <tr data-cat="content"><td><code>GET /api/blogs</code> / <code>/latest</code> / <code>/{slug}</code></td><td><code>Api\BlogController</code></td><td><span class="pill outline-dashed">Public</span></td><td>Blog listings &amp; single post detail</td></tr>
+              <tr data-cat="content"><td><code>GET /api/lawyer/problem-types</code></td><td><code>Api\LawyerController@index</code></td><td><span class="pill outline-dashed">Public</span></td><td>Legal problem categories</td></tr>
+              <tr data-cat="content"><td><code>GET /api/lawyer/list</code></td><td><code>Api\LawyerController@lawyers</code></td><td><span class="pill outline-dashed">Public</span></td><td>Active lawyers directory</td></tr>
+              <tr data-cat="content"><td><code>GET /api/video-section</code></td><td><code>Admin\HomeController@getVideoSectionData</code></td><td><span class="pill outline-dashed">Public</span></td><td>Dynamic App UI video block</td></tr>
+              <tr data-cat="content"><td><code>GET /api/expert-section</code> &amp; <code>/astrologers</code></td><td><code>Admin\HomeController@getExpertSectionData</code></td><td><span class="pill outline-dashed">Public</span></td><td>Dynamic App UI expert section</td></tr>
+              <tr data-cat="chat"><td><code>POST /api/chat/ask</code></td><td><code>Api\ChatApiController@ask</code></td><td><span class="pill">throttle:60,1</span></td><td>ScamFree India bilingual AI intake bot</td></tr>
+              <tr data-cat="chat"><td><code>POST /api/chat</code> &amp; <code>/chatbot</code></td><td><code>ChatbotController@handle</code></td><td><span class="pill">throttle:60,1</span></td><td>Velantrio Ventures Gemini chatbot</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 07 AUTH & SECURITY -->
+      <section class="doc-section" id="security">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 07</span>
+            <h2>Authentication, Security &amp; RBAC</h2>
+          </div>
+          <span class="pill">Access Control</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Login Gate (<code>AdminAuthService::canLogin</code>)</h4>
+            <ul class="clean-list">
+              <li>Requires Spatie permission <code>admin_panel</code>.</li>
+              <li>Honors global <code>panel_login</code> toggle (unless user has <code>bypass_disabled_login</code>).</li>
+              <li>Requires active account (<code>users.status = 1</code>).</li>
+              <li><strong>Role IP Allowlist:</strong> Non-<code>Super Admin</code> roles are validated against comma-separated <code>roles.allowed_ips</code>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Session &amp; Presence (<code>AdminAccessMiddleware</code>)</h4>
+            <ul class="clean-list">
+              <li>Updates <code>last_pinged_at</code> via a 10-second cache lock; online status threshold is <strong>30 seconds</strong>.</li>
+              <li>Auto-logouts inactive sessions after <strong>2 hours (7,200s)</strong>.</li>
+              <li>Immediately evicts accounts disabled mid-session (except active impersonation).</li>
+              <li>Global <code>DisableBrowserCacheStore</code> blocks back-button page caching.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 INTEGRATIONS -->
+      <section class="doc-section" id="integrations">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 08</span>
+            <h2>External Integrations &amp; Commands</h2>
+          </div>
+          <span class="pill">Sidecars &amp; Jobs</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Integration</th><th>Location</th><th>Behavior</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>WhatsApp Bot</strong></td><td><code>whatsapp-bot/index.js</code></td><td>Node.js + <code>whatsapp-web.js</code> (QR LocalAuth). Ignores groups/status/self, normalizes <code>91</code> prefix, captures media/button replies, posts to <code>/api/whatsapp/lead</code>.</td></tr>
+              <tr><td><strong>WATI WhatsApp API</strong></td><td><code>app/Libraries/WatiWhatsapp.php</code></td><td>Template messaging logged to <code>whatsapp_message_logs</code>. <em>Currently broken — <code>$baseUrl</code> is commented out.</em></td></tr>
+              <tr><td><strong>MSG91 SMS API</strong></td><td><code>app/Libraries/Sms.php</code></td><td>Fluent OTP client targeting <code>control.msg91.com/api/v5/otp</code>. <em>Currently commented out in <code>SendOtpToCustomer</code>.</em></td></tr>
+              <tr><td><strong>Google Gemini AI</strong></td><td><code>ChatbotService</code>, <code>ChatbotController</code></td><td>Calls <code>generativelanguage.googleapis.com/v1beta/models/{model}:generateContent</code> for JSON responses.</td></tr>
+              <tr><td><strong>Laravel Reverb</strong></td><td><code>config/reverb.php</code>, <code>routes/channels.php</code></td><td>WebSocket broadcaster for <code>MessageSent</code> and <code>CallSignal</code> events.</td></tr>
+              <tr><td><strong>Artisan Commands</strong></td><td><code>app/Console/Commands/</code></td><td><code>scams:unassign</code>, <code>users:update-status {active|inactive}</code>, <code>TestSocialMediaWebhook</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 09 AUDIT & TECH DEBT -->
+      <section class="doc-section" id="audit">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 09</span>
+            <h2>Codebase Findings, Bugs &amp; Tech Debt</h2>
+          </div>
+          <span class="pill solid">18 Verified Items</span>
+        </div>
+        <p class="section-sub">
+          Click any finding below to inspect the exact technical impact and file location discovered during analysis.
+        </p>
+
+        <div class="filter-bar" id="auditFilters">
+          <button class="filter-btn active" data-sev="all">All (18)</button>
+          <button class="filter-btn" data-sev="high">High Priority (5)</button>
+          <button class="filter-btn" data-sev="medium">Medium Priority (8)</button>
+          <button class="filter-btn" data-sev="cleanup">Cleanup &amp; Hygiene (5)</button>
+        </div>
+
+        <div class="audit-list" id="auditList">
+          <details class="audit-item" data-sev="high" open>
+            <summary><span class="audit-left"><span class="audit-num">01</span><span class="pill solid">HIGH</span><span class="audit-title">WatiWhatsapp::$baseUrl is commented out</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Line 21 comments out <code>protected string $baseUrl</code>, yet <code>getUrl()</code> still accesses <code>$this-&gt;baseUrl</code>. Every live WATI API call fails with an undefined property exception (caught &amp; logged).<br><span class="audit-file">app/Libraries/WatiWhatsapp.php#L21-L72</span></div>
+          </details>
+          <details class="audit-item" data-sev="high">
+            <summary><span class="audit-left"><span class="audit-num">02</span><span class="pill solid">HIGH</span><span class="audit-title">Undefined variables in ScamStatusReportController</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>$salesStatus</code> and <code>$draftingStatus</code> are normalized before ever being read from <code>$request</code>, triggering PHP warnings/errors on <code>GET /api/scam-status-report</code>. Line 154 also wraps output in a dead <code>if (true)</code> block.<br><span class="audit-file">app/Http/Controllers/Api/ScamStatusReportController.php#L38-L39</span></div>
+          </details>
+          <details class="audit-item" data-sev="high">
+            <summary><span class="audit-left"><span class="audit-num">03</span><span class="pill solid">HIGH</span><span class="audit-title">Customer OTP SMS disabled &amp; predictable OTP generator</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">MSG91 sending is commented out, and OTPs are built with <code>substr(str_shuffle('0123456789'), 0, 4)</code> (non-CSPRNG, no repeating digits) with a 60-minute lifetime. Replace with <code>random_int()</code> and shorten TTL when enabling live SMS.<br><span class="audit-file">app/Jobs/Sms/SendOtpToCustomer.php#L44-L57</span></div>
+          </details>
+          <details class="audit-item" data-sev="high">
+            <summary><span class="audit-left"><span class="audit-num">04</span><span class="pill solid">HIGH</span><span class="audit-title">Master password bypass in BETA / LOCAL modes</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Allows logging into any staff account with <code>config('settings.master_admin_password')</code> when <code>app.mode</code> is <code>BETA</code> or <code>LOCAL</code>. Enforce <code>production</code> mode strictly in deployments or remove the backdoor.<br><span class="audit-file">app/Http/Controllers/Admin/AuthController.php#L47-L61</span></div>
+          </details>
+          <details class="audit-item" data-sev="high">
+            <summary><span class="audit-left"><span class="audit-num">05</span><span class="pill solid">HIGH</span><span class="audit-title">Hardcoded user ID filter in AutoAssignNewScams</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>getEligibleSalesUsers()</code> includes <code>-&gt;where('id', 21)</code>, limiting auto-assignment to one single user (likely leftover debugging code). Also hardcodes <code>$targetSalesStatusId = 6</code>.<br><span class="audit-file">app/Actions/Scams/AutoAssignNewScams.php#L79-L85</span></div>
+          </details>
+
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">06</span><span class="pill">MED</span><span class="audit-title">Hardcoded LAN IP in WhatsApp bot</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>API_URL</code> is hardcoded to <code>http://192.168.1.13/api/whatsapp/lead</code> instead of reading from an environment variable.<br><span class="audit-file">whatsapp-bot/index.js#L7</span></div>
+          </details>
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">07</span><span class="pill">MED</span><span class="audit-title">Unwired webhook controllers</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>WatiBotController</code> and <code>ManychatController</code> exist in <code>app/Http/Controllers/Webhook/</code> but are not registered in any route file.<br><span class="audit-file">app/Http/Controllers/Webhook/</span></div>
+          </details>
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">08</span><span class="pill">MED</span><span class="audit-title">Dead +91 branch in SocialMediaWebhookController</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>preg_replace('/\D/', '', $number)</code> strips <code>+</code> before <code>str_starts_with($number, '+91')</code> is checked, making that branch unreachable.<br><span class="audit-file">app/Http/Controllers/Webhooks/SocialMediaWebhookController.php#L72-L82</span></div>
+          </details>
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">09</span><span class="pill">MED</span><span class="audit-title">Multi-brand endpoints co-located in repository</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>ChatbotController</code> is hardcoded for Velantrio Ventures (<code>velantrio.com</code>) and <code>AstrologerConsultationController</code> shares this repo &amp; <code>chat_sessions</code> table.<br><span class="audit-file">app/Http/Controllers/ChatbotController.php</span></div>
+          </details>
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">10</span><span class="pill">MED</span><span class="audit-title">Unguarded sidebar headers &amp; wrong settings link</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>Sub Admin</code>, <code>Blog</code>, and <code>UI Data</code> parent headers render even without permissions. Also <code>Chatbot Settings</code> routes to <code>admin.settings.chatbot.leads</code> instead of <code>admin.settings.chatbot</code>.<br><span class="audit-file">app/View/Builders/AdminSidebar.php#L186-L259</span></div>
+          </details>
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">11</span><span class="pill">MED</span><span class="audit-title">Potential double status-update event in Scam model</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Both <code>static::saved</code> (when <code>status_update_request</code> is truthy) and <code>static::updated</code> invoke <code>handleScamStatusUpdatedEvent()</code>.<br><span class="audit-file">app/Models/Scam.php#L121-L137</span></div>
+          </details>
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">12</span><span class="pill">MED</span><span class="audit-title">Non-production root route collision</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">In local/beta environments, <code>routes/customer.php</code> mounts with no prefix, colliding with <code>GET /</code> in <code>routes/web.php</code>.<br><span class="audit-file">routes/customer.php#L32-L36</span></div>
+          </details>
+          <details class="audit-item" data-sev="medium">
+            <summary><span class="audit-left"><span class="audit-num">13</span><span class="pill">MED</span><span class="audit-title">Incomplete DatabaseSeeder &amp; weak default password</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Only invokes <code>ScamTypesSeeder</code>, sets password to <code>password</code>, and saves <code>country_code =&gt; '+91'</code> instead of ISO <code>'in'</code>.<br><span class="audit-file">database/seeders/DatabaseSeeder.php#L15-L35</span></div>
+          </details>
+
+          <details class="audit-item" data-sev="cleanup">
+            <summary><span class="audit-left"><span class="audit-num">14</span><span class="pill outline-dashed">CLEAN</span><span class="audit-title">Hardcoded database IDs across modules</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body"><code>scam_source_id = 2</code> (WhatsApp), <code>scam_type_id = 8</code> (Excel import), and <code>sales_status_id = 6</code> (Registered). Resolve via <code>slug</code> for portability.</div>
+          </details>
+          <details class="audit-item" data-sev="cleanup">
+            <summary><span class="audit-left"><span class="audit-num">15</span><span class="pill outline-dashed">CLEAN</span><span class="audit-title">Public status-files route needs basename() guard</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Add <code>basename($filename)</code> sanitization as defense-in-depth in the public <code>/storage/uploads/status-files/{filename}</code> closure.<br><span class="audit-file">routes/web.php</span></div>
+          </details>
+          <details class="audit-item" data-sev="cleanup">
+            <summary><span class="audit-left"><span class="audit-num">16</span><span class="pill outline-dashed">CLEAN</span><span class="audit-title">Stray debug scripts, typo table &amp; default README</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Root holds <code>check_counts.php</code>, <code>debug_customer.php</code>, <code>inspect_scam_1115.php</code>, <code>AppServiceProvider copy.php</code>, <code>Recycle Bin - Shortcut.lnk</code>, typo table <code>laywers</code>, and stock Laravel <code>README.md</code>.</div>
+          </details>
+          <details class="audit-item" data-sev="cleanup">
+            <summary><span class="audit-left"><span class="audit-num">17</span><span class="pill outline-dashed">CLEAN</span><span class="audit-title">Minimal automated test coverage</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Only <code>LawyersAndSpecializationsTest</code> and <code>NotInterestedNotificationTest</code> cover real behavior. Core lead deduplication, freeze/unassign, and RBAC flows lack tests.<br><span class="audit-file">tests/</span></div>
+          </details>
+          <details class="audit-item" data-sev="cleanup">
+            <summary><span class="audit-left"><span class="audit-num">18</span><span class="pill outline-dashed">CLEAN</span><span class="audit-title">Public lead endpoints lack rate limiting</span></span><span class="audit-plus">+</span></summary>
+            <div class="audit-body">Unlike <code>/api/chat/*</code> (<code>throttle:60,1</code>), endpoints like <code>/api/scam/lead</code>, <code>/api/whatsapp/lead</code>, <code>/api/lawyer/lead</code>, and <code>/api/vltrading/lead</code> have no throttling or API key middleware.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 10 LOCAL SETUP -->
+      <section class="doc-section" id="setup">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 10</span>
+            <h2>Local Setup &amp; Quick Onboarding</h2>
+          </div>
+          <span class="pill">Developer Guide</span>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>01 &middot; Bootstrap Laravel &amp; Database</span>
+            <button class="copy-btn" data-copy>Copy</button>
+          </div>
+<pre>composer install
+cp .env.example .env
+php artisan key:generate
+# Configure MySQL credentials (DB_DATABASE=scamfreeindia)
+php artisan migrate
+php artisan db:seed
+php artisan db:seed --class=RolePermissionSeeder
+php artisan db:seed --class=ScamStatusesSeeder
+php artisan db:seed --class=StateSeeder
+npm install &amp;&amp; npm run build
+php artisan storage:link</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>02 &middot; Run App, Realtime &amp; Scheduler</span>
+            <button class="copy-btn" data-copy>Copy</button>
+          </div>
+<pre>composer dev                # HTTP server + queue listener + Vite
+php artisan reverb:start    # WebSockets for internal chat &amp; calls
+php artisan schedule:work   # Local cron for unassign &amp; office hours</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>03 &middot; WhatsApp Bot Sidecar (Optional)</span>
+            <button class="copy-btn" data-copy>Copy</button>
+          </div>
+<pre>cd whatsapp-bot
+npm install
+# Update API_URL in index.js to your Laravel server
+npm start                   # Scan QR code in terminal</pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Environment Variable</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DB_*</code></td><td>MySQL database host, port, database name, and credentials</td></tr>
+              <tr><td><code>BROADCAST_CONNECTION</code></td><td>Set to <code>reverb</code> for live chat/calls (defaults to <code>log</code> in <code>.env.example</code>)</td></tr>
+              <tr><td><code>REVERB_*</code> / <code>VITE_REVERB_*</code></td><td>WebSocket app credentials, host, port, and TLS scheme</td></tr>
+              <tr><td><code>QUEUE_CONNECTION</code></td><td><code>database</code> (requires running queue worker)</td></tr>
+              <tr><td><code>GEMINI_API_KEY</code>, <code>GEMINI_MODEL</code></td><td>Google Gemini credentials for AI chatbot endpoints</td></tr>
+              <tr><td><code>BYPASS_PHONE_NUMBERS</code></td><td>Comma-separated phone numbers skipped during lead capture</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>ScamFree India &mdash; Technical Documentation</span>
+        <span>Palette: #0F172A &amp; #FFFFFF &middot; Print-Ready Edition</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+    }
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => sidebar.classList.remove('open'));
+    });
+
+    // Strict two-color invert toggle (White <-> Navy)
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? 'Light Mode' : 'Invert Theme';
+    });
+
+    // Sidebar filter search
+    const navSearch = document.getElementById('navSearch');
+    navSearch.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#navList li').forEach(li => {
+        li.classList.toggle('hidden', q && !li.textContent.toLowerCase().includes(q));
+      });
+    });
+
+    // Scroll spy active link
+    const sections = document.querySelectorAll('.doc-section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+
+    // API table filter
+    document.querySelectorAll('#apiFilters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#apiFilters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#apiTable tbody tr').forEach(row => {
+          row.classList.toggle('hidden', filter !== 'all' && row.dataset.cat !== filter);
+        });
+      });
+    });
+
+    // Audit severity filter
+    document.querySelectorAll('#auditFilters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#auditFilters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const sev = btn.dataset.sev;
+        document.querySelectorAll('#auditList .audit-item').forEach(item => {
+          item.classList.toggle('hidden', sev !== 'all' && item.dataset.sev !== sev);
+        });
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const pre = btn.closest('.code-wrap').querySelector('pre');
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          const old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => btn.textContent = old, 1400);
+        } catch {
+          btn.textContent = 'Error';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

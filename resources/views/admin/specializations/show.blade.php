@@ -47,7 +47,7 @@
 
             <div class="card">
                 <div class="card-header bg-light">
-                    <h4 class="mb-0">Lawyers with this Specialization</h4>
+                    <h4 class="mb-0">Consultants with this Tech Stack</h4>
                 </div>
                 <div class="card-body">
                     @php
@@ -72,7 +72,7 @@
                     @else
                         <div class="text-center py-4">
                             <i class="ti ti-users text-muted d-block mb-2" style="font-size: 2.5rem;"></i>
-                            <span class="text-muted">No lawyers currently mapped to this specialization.</span>
+                            <span class="text-muted">No consultants currently mapped to this tech stack.</span>
                         </div>
                     @endif
                 </div>

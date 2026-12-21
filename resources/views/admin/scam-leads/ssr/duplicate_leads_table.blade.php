@@ -18,8 +18,8 @@
                     <th>Email</th>
                     <th>Country</th>
                     <th>Phone Number</th>
-                    <th>Scam Type</th>
-                    <th>Scam Amount</th>
+                    <th>Service Category</th>
+                    <th>Deal Value</th>
                     <th>Lead Source</th>
                     <th>Registered At</th>
                     <th>Actions</th>

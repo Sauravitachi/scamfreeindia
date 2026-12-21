@@ -21,8 +21,8 @@
         </div>
 
         <div class="col-lg-6">
-            <x-admin.select name='scam_type_id' label='Scam Type' class="select2" required>
-                <option value="" selected disabled>Select Scam Type</option>
+            <x-admin.select name='scam_type_id' label='Service Category' class="select2" required>
+                <option value="" selected disabled>Select Service Category</option>
                 @foreach ($scamTypes as $scamType)
                     <option value="{{ $scamType->id }}" @selected($scam && $scam->scam_type_id == $scamType->id)>{{ $scamType->title }}</option>
                 @endforeach
@@ -30,13 +30,13 @@
         </div>
 
         <div class="col-lg-6">
-            <x-admin.input-group type='number' name='scam_amount' label='Scam Amount' placeholder='Enter scam amount'
+            <x-admin.input-group type='number' name='scam_amount' label='Deal Value' placeholder='Enter scam amount'
                 icon='ti ti-currency-rupee' :value="$scam?->scam_amount" />
         </div>
 
 
         <div class="col-12">
-            <x-admin.select2-ajax name='scam_source_id' label='Scam Source' id="scam_source_id" placeholder='Search Scam Source' :route="route('admin.scam-sources.select-search')" :default="$scam?->scamSource ? ['id' => $scam?->scamSource->id, 'label' => $scam?->scamSource->title] : null" minimumInputLength="0" paginate />
+            <x-admin.select2-ajax name='scam_source_id' label='Lead Channel' id="scam_source_id" placeholder='Search Scam Source' :route="route('admin.scam-sources.select-search')" :default="$scam?->scamSource ? ['id' => $scam?->scamSource->id, 'label' => $scam?->scamSource->title] : null" minimumInputLength="0" paginate />
         </div>
 
         <div class="col-12">

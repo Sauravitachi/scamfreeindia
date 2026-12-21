@@ -13,11 +13,11 @@
     @method($method)
     <div class="row mb-3">
         <div class="col-lg-6">
-            <x-admin.input name='slug' label='Scam Source Slug' placeholder='Enter Scam Source Slug' :value="$scamSource?->slug"
+            <x-admin.input name='slug' label='Channel Slug' placeholder='Enter Scam Source Slug' :value="$scamSource?->slug"
                 required />
         </div>
         <div class="col-lg-6">
-            <x-admin.input name='title' label='Scam Source Title' placeholder='Enter Scam Source Title'
+            <x-admin.input name='title' label='Lead Channel Title' placeholder='Enter Scam Source Title'
                 :value="$scamSource?->title" required />
         </div>
         <div class="col-lg-6">

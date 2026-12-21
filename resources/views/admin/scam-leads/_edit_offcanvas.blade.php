@@ -36,12 +36,12 @@
                 </div>
         
                 <div class="col-lg-4">
-                    <x-admin.select name='scam_source_id' label='Scam Source' id="scam_source_id" placeholder='Scam Source' :options="$scamSources->pluck('title', 'id')->toArray()" />
+                    <x-admin.select name='scam_source_id' label='Lead Channel' id="scam_source_id" placeholder='Scam Source' :options="$scamSources->pluck('title', 'id')->toArray()" />
                 </div>
         
                 <div class="col-lg-4">
-                    <x-admin.select name='scam_type_id' id="scam_type_id" label='Scam Type'>
-                        <option value="" selected disabled>Select Scam Type</option>
+                    <x-admin.select name='scam_type_id' id="scam_type_id" label='Service Category'>
+                        <option value="" selected disabled>Select Service Category</option>
                         @foreach ($scamTypes as $scamType)
                             <option value="{{ $scamType->id }}">{{ $scamType->title }}</option>
                         @endforeach
@@ -49,7 +49,7 @@
                 </div>
         
                 <div class="col-lg-4">
-                    <x-admin.input-group type='number' name='scam_amount' label='Scam Amount' placeholder='Enter scam amount'
+                    <x-admin.input-group type='number' name='scam_amount' label='Deal Value' placeholder='Enter scam amount'
                         icon='ti ti-currency-rupee' />
                 </div>
         

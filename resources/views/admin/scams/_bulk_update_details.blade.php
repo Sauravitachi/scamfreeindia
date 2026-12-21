@@ -25,7 +25,7 @@
             <x-admin.input type='number' class="scam_amount_inp" name='scam_amount' placeholder='Enter scam amount'>
                 <x-slot:label>
                    <div class="d-flex gap-2">
-                        Scam Amount
+                        Deal Value
                         <x-admin.checkbox class="scam_amount_enabled" />
                    </div>
                 </x-slot:label>
@@ -33,11 +33,11 @@
         </div>
         <div class="col-12">
             @php($options = $scamTypes->pluck('title', 'id')->toArray())
-            <x-admin.select name='scam_type_id' label='Scam Type' class="select2" :options="$options"
+            <x-admin.select name='scam_type_id' label='Service Category' class="select2" :options="$options"
                 placeholder="Same as before 🟢" />
         </div>
         <div class="col-12">
-            <x-admin.select name='scam_source_id' class="select2" label='Scam Source' placeholder='Search Scam Source'  placeholder="Same as before 🟢" :options="$scamSources->pluck('title', 'id')->toArray()" />
+            <x-admin.select name='scam_source_id' class="select2" label='Lead Channel' placeholder='Search Scam Source'  placeholder="Same as before 🟢" :options="$scamSources->pluck('title', 'id')->toArray()" />
         </div>
     </div>
 @endsection

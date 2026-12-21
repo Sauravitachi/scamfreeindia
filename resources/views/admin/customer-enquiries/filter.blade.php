@@ -6,14 +6,14 @@
         @if ($assigneeType === 'sales')
             <div class="col-12">
                 @php($options = $salesUsers->pluck('name', 'id')->toArray())
-                <x-admin.select name='sales_assignee_id' label='Sales Assignee' class="filter-select2" :options="$options" multiple />
+                <x-admin.select name='sales_assignee_id' label='Sales Lead' class="filter-select2" :options="$options" multiple />
                 <x-admin.checkbox name='exclude_sales_assignee_id' label='Exclude' />
             </div>  
         @endif
         @if ($assigneeType === 'drafting')
             <div class="col-12">
                 @php($options = $draftingUsers->pluck('name', 'id')->toArray())
-                <x-admin.select name='drafting_assignee_id' label='Drafting Assignee' class="filter-select2" :options="$options" multiple />
+                <x-admin.select name='drafting_assignee_id' label='Delivery Lead' class="filter-select2" :options="$options" multiple />
                 <x-admin.checkbox name='exclude_drafting_assignee_id' label='Exclude' />
             </div>
         @endif
@@ -22,14 +22,14 @@
         <div class="col-12">
             @php($options = $customerEnquiryStatuses->where('type', CustomerEnquiryStatusType::SALES)->pluck('title', 'id'))
             @php($options = $options->prepend('Without Status 🔴', -1)->toArray())
-            <x-admin.select name='sales_status_id' label='Sales Status' class="filter-select2" :options="$options" multiple />
+            <x-admin.select name='sales_status_id' label='Sales Stage' class="filter-select2" :options="$options" multiple />
         </div>  
     @endif
     @if ($assigneeType === 'drafting')
         <div class="col-12">
             @php($options = $customerEnquiryStatuses->where('type', CustomerEnquiryStatusType::DRAFTING)->pluck('title', 'id'))
             @php($options = $options->prepend('Without Status 🔴', -1)->toArray())
-            <x-admin.select name='drafting_status_id' label='Drafting Status' class="filter-select2" :options="$options" multiple />
+            <x-admin.select name='drafting_status_id' label='Delivery Stage' class="filter-select2" :options="$options" multiple />
         </div>
     @endif
     @if ($assigneeType === 'sales')

@@ -374,14 +374,14 @@
                         },
                         {
                             data: 'scamType',
-                            title: 'Scam Type',
+                            title: 'Service Category',
                             render: function(data, type, row, meta) {
                                 return data ? `[${data.id}] ${data.title}` : noContentText();
                             }
                         },
                         {
                             data: 'scam_amount_formatted',
-                            title: 'Scam Amount',
+                            title: 'Deal Value',
                             render: function(data, type, row, meta) {
                                 return data ?? noContentText();
                             }
@@ -402,14 +402,14 @@
                         },
                         {
                             data: 'draftingAssignee',
-                            title: 'Drafting Assignee',
+                            title: 'Delivery Lead',
                             render: function(data, type, row, meta) {
                                 return data ? `[${data.id}] ${data.name}` : noContentText();
                             }
                         },
                         {
                             data: 'draftingStatus',
-                            title: 'Drafting Status',
+                            title: 'Delivery Stage',
                             render: function(data, type, row, meta) {
                                 return data ? `[${data.id}] ${data.title}` : noContentText();
                             }

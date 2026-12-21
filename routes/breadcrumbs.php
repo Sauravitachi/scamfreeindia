@@ -118,3 +118,12 @@ Bc::for('admin.chat-sessions.index', function (BreadcrumbTrail $trail): void {
     $trail->push('Chatbot Sessions', route('admin.chat-sessions.index'));
 });
 
+Bc::for('admin.settings.chatbot', function (BreadcrumbTrail $trail): void {
+    $trail->parent('admin.dashboard');
+    $trail->push('Chatbot Settings', route('admin.settings.chatbot'));
+});
+
+Bc::for('admin.settings.chatbot.leads', function (BreadcrumbTrail $trail): void {
+    $trail->parent('admin.settings.chatbot');
+    $trail->push('Chatbot Leads', route('admin.settings.chatbot.leads'));
+});

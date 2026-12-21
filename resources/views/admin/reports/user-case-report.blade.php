@@ -27,7 +27,7 @@
 
     <div class="card mb-3">
         <div class="card-body">
-            <h3 class="fw-normal card-title">Generate User Case Report</h3>
+            <h3 class="fw-normal card-title">Generate Team Project & Deal Report</h3>
 
             <form action="{{ route('admin.reports.user-case-report') }}" method="GET" id="user-case-generate-form">
 

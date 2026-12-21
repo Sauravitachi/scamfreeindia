@@ -55,23 +55,23 @@ class AdminSidebar extends Sidebar
             ])
         ) {
 
-            $this->add(name: 'scam_mgmt', title: 'Manage Scams', icon: 'ti ti-users-group', url: null);
+            $this->add(name: 'scam_mgmt', title: 'Manage Sales', icon: 'ti ti-users-group', url: null);
 
             if ($this->user->hasPermissionTo(Permission::CUSTOMER_LIST->value)) {
                 $this->addSubmenu(title: 'Customers', url: route('admin.customers.index'));
             }
 
             if ($this->user->hasPermissionTo(Permission::SCAM_LIST->value)) {
-                $this->addSubmenu(title: 'Scams', url: route('admin.scams.index'));
+                $this->addSubmenu(title: 'Leads', url: route('admin.scams.index'));
             }
 
             if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
-                $this->addSubmenu(title: 'Scam Leads', url: route('admin.scam-leads.index'));
-                $this->addSubmenu(title: 'Chat Sessions', url: route('admin.chat-sessions.index'));
+                $this->addSubmenu(title: 'Sales Leads', url: route('admin.scam-leads.index'));
+                // $this->addSubmenu(title: 'Chat Sessions', url: route('admin.chat-sessions.index'));
             }
-            if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
-                $this->addSubmenu(title: 'Lawyer Leads', url: route('admin.lawyer.index'));
-            }
+            // if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
+            //     $this->addSubmenu(title: 'Lawyer Leads', url: route('admin.lawyer.index'));
+            // }
             if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
                 $this->addSubmenu(title: 'VLTrading Leads', url: route('admin.vltrading.index'));
             }
@@ -95,9 +95,9 @@ class AdminSidebar extends Sidebar
             }
         }
 
-            if ($this->user->canAny([Permission::ESCALATION_LIST->value, Permission::ESCALATION_LIST_SELF->value])) {
-                $this->addSubmenu(title: 'Internal Escalations', url: route('admin.escalations.index'));
-            }
+            // if ($this->user->canAny([Permission::ESCALATION_LIST->value, Permission::ESCALATION_LIST_SELF->value])) {
+            //     $this->addSubmenu(title: 'Internal Escalations', url: route('admin.escalations.index'));
+            // }
         }
 
         // Reports
@@ -111,10 +111,10 @@ class AdminSidebar extends Sidebar
             $this->add(name: 'reports', title: 'Reports', icon: 'ti ti-report', url: null);
 
             if ($this->user->hasPermissionTo(Permission::REPORT_USER_SCAM_STATUS)) {
-                $this->addSubmenu(title: 'User Case Report', url: route('admin.reports.user-case-report'));
+                $this->addSubmenu(title: 'Lead Report', url: route('admin.reports.user-case-report'));
             }
              if ($this->user->hasPermissionTo(Permission::REPORT_SCAM_STATUS_TRANSITION)) {
-                $this->addSubmenu(title: 'Scam Status Transition Report', url: route('admin.reports.scam-status-transition-report'));
+                $this->addSubmenu(title: 'Lead Status Transition Report', url: route('admin.reports.scam-status-transition-report'));
             }
         }
 
@@ -133,11 +133,11 @@ class AdminSidebar extends Sidebar
             $this->add(name: 'master', title: 'Master', icon: 'ti ti-brand-envato', url: null);
 
             if ($this->user->can(Permission::SCAM_TYPE_LIST->value)) {
-                $this->addSubmenu(title: 'Scam Type', url: route('admin.scam-types.index'));
+                $this->addSubmenu(title: 'Lead Type', url: route('admin.scam-types.index'));
             }
 
             if ($this->user->can(Permission::SCAM_STATUS_LIST->value)) {
-                $this->addSubmenu(title: 'Scam Status', url: route('admin.scam-statuses.index'));
+                $this->addSubmenu(title: 'Lead Status', url: route('admin.scam-statuses.index'));
             }
 
             if ($this->user->can(Permission::CUSTOMER_ENQUIRY_STATUS_LIST->value)) {
@@ -145,20 +145,20 @@ class AdminSidebar extends Sidebar
             }
 
             if ($this->user->can(Permission::SCAM_SOURCE_LIST->value)) {
-                $this->addSubmenu(title: 'Scam Source', url: route('admin.scam-sources.index'));
+                $this->addSubmenu(title: 'Lead Source', url: route('admin.scam-sources.index'));
             }
 
             if ($this->user->can(Permission::SCAM_REGISTRATION_AMOUNT_LIST->value)) {
-                $this->addSubmenu(title: 'Scam Registration Amounts', url: route('admin.scam-registration-amounts.index'));
+                $this->addSubmenu(title: 'Lead Registration Amounts', url: route('admin.scam-registration-amounts.index'));
             }
 
-            if ($this->user->can(Permission::LAWYER_LIST->value)) {
-                $this->addSubmenu(title: 'Lawyers', url: route('admin.lawyers.index'));
-            }
+            // if ($this->user->can(Permission::LAWYER_LIST->value)) {
+            //     $this->addSubmenu(title: 'Lawyers', url: route('admin.lawyers.index'));
+            // }
 
-            if ($this->user->can(Permission::SPECIALIZATION_LIST->value)) {
-                $this->addSubmenu(title: 'Specializations', url: route('admin.specializations.index'));
-            }
+            // if ($this->user->can(Permission::SPECIALIZATION_LIST->value)) {
+            //     $this->addSubmenu(title: 'Specializations', url: route('admin.specializations.index'));
+            // }
         }
 
         // Notifications
@@ -185,7 +185,6 @@ class AdminSidebar extends Sidebar
 
         }
 
-        // Settings
         if (
             $this->user->canAny([
                 Permission::LOGIN_SETTINGS->value,
@@ -200,7 +199,7 @@ class AdminSidebar extends Sidebar
            
             if ($this->user->can(Permission::LOGIN_SETTINGS->value)) {
                 $this->addSubmenu(title: 'Login Settings', url: route('admin.settings.login'));
-                $this->addSubmenu(title: 'Chatbot Settings', url: route('admin.settings.chatbot'));
+                $this->addSubmenu(title: 'Chatbot Settings', url: route('admin.settings.chatbot.leads'));
             }
 
             if ($this->user->can(Permission::BUSINESS_SETTINGS->value)) {

@@ -10,7 +10,7 @@
         <div class="col-lg-8 col-12 mx-auto">
             <div class="card">
                 <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                    <h3 class="mb-0">Lawyer Information</h3>
+                    <h3 class="mb-0">Consultant Information</h3>
                     <a href="{{ route('admin.lawyers.edit', $lawyer) }}" class="btn btn-primary btn-sm">
                         <i class="ti ti-edit"></i> Edit Details
                     </a>
