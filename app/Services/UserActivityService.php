@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Constants\ActivityEvent;
 use App\Constants\Permission;
+use Illuminate\Support\Facades\Schema;
 use Spatie\Activitylog\Models\Activity;
 use Yajra\DataTables\EloquentDataTable;
 
@@ -31,8 +32,14 @@ class UserActivityService extends Service
             $query->where('event', $filterEvent);
         }
 
+        $hasIpColumn = Schema::hasColumn((new Activity)->getTable(), 'ip_address');
+
         if ($filterIpAddress = $request->input('filter_ip_address')) {
-            $query->where('ip_address', $filterIpAddress);
+            if ($hasIpColumn) {
+                $query->where('ip_address', $filterIpAddress);
+            } else {
+                $query->where('properties->ip_address', $filterIpAddress);
+            }
         }
 
         if ($filterCreatedAt = $request->input('filter_created_at')) {
@@ -43,10 +50,18 @@ class UserActivityService extends Service
         $table = datatables()->eloquent($query);
 
         $table->addColumn('user', function (Activity $activity) {
-            return $activity->causer->nameWithUsername;
+            return $activity->causer?->nameWithUsername ?? 'System';
         });
 
-        $table->addColumn('profile_avatar', fn (Activity $a) => $a->causer->profileAvatar);
+        $table->addColumn('profile_avatar', fn (Activity $a) => $a->causer?->profileAvatar);
+
+        $table->addColumn('ip_address', function (Activity $a) use ($hasIpColumn): ?string {
+            if ($hasIpColumn && ! empty($a->ip_address)) {
+                return $a->ip_address;
+            }
+
+            return $a->getExtraProperty('ip_address');
+        });
 
         $table->editColumn('description', fn (Activity $a) => ucwords($a->description));
 

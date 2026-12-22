@@ -9,7 +9,7 @@
         <div class="card shadow-sm border-0 h-100" style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);">
             <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-4 px-4">
                 <h3 class="card-title fw-bold text-primary mb-0">
-                    <i class="ti ti-chart-arrows mr-2"></i> Sales Performance & Targets
+                    <i class="ti ti-chart-arrows me-2"></i> Sales Revenue &amp; Targets
                 </h3>
             </div>
             <div class="card-body px-4">
@@ -64,7 +64,7 @@
         <div class="card shadow-sm border-0 h-100" style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);">
             <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-4 px-4">
                 <h3 class="card-title fw-bold text-warning mb-0">
-                    <i class="ti ti-pencil-check mr-2"></i> Drafting Performance & Targets
+                    <i class="ti ti-cpu me-2"></i> Delivery / AI Performance &amp; Targets
                 </h3>
             </div>
             <div class="card-body px-4">
@@ -105,7 +105,7 @@
                 @empty
                     <div class="text-center py-4">
                         <i class="ti ti-target-off text-muted display-6 mb-2"></i>
-                        <p class="text-muted">No active drafting targets found.</p>
+                        <p class="text-muted">No active delivery targets found.</p>
                     </div>
                 @endforelse
             </div>

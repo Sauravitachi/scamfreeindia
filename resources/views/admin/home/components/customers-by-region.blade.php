@@ -1,8 +1,8 @@
 <div class="card">
     <div class="card-body">
         <h4 class="card-title fs-2 fw-normal mb-4">
-            <i class="ti ti-map me-2"></i>
-            Customers By Region
+            <i class="ti ti-world me-2 text-primary"></i>
+            Global Clients By Region
         </h4>
         <div class="ratio ratio-21x9">
             <div>
@@ -50,7 +50,7 @@
                 },
                 onRegionTooltipShow: function (event, tooltip, code) {
                     const value = values[code] ?? "No data";
-                    tooltip.text(`${tooltip.text()} — ${value} customers`);
+                    tooltip.text(`${tooltip.text()} — ${value} clients`);
                 },
             });
         

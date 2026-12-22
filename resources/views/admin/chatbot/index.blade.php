@@ -2,11 +2,11 @@
 @use(App\Models\ChatbotLead)
 
 @extends('admin.layouts.app', [
-    'pageTitle' => 'Chatbot Leads',
+    'pageTitle' => 'AI Lead Inbox',
     'breadcrumbs' => Breadcrumbs::render('admin.settings.chatbot.leads'),
     'buttons' => [
         [
-            'label' => 'Chatbot Settings',
+            'label' => 'Velantrio AI Config',
             'icon' => 'ti ti-settings',
             'variant' => 'outline-primary',
             'url' => route('admin.settings.chatbot'),
@@ -49,11 +49,11 @@
                     style="{{ $activePlatform === ChatbotLead::PLATFORM_SCAMFREE ? 'border-color: var(--sf-emerald) !important;' : '' }}">
                     <div class="card-body d-flex align-items-center justify-content-between gap-3">
                         <div>
-                            <div class="sf-kpi-label">ScamFree India</div>
+                            <div class="sf-kpi-label">Legacy / Archive</div>
                             <div class="sf-kpi-value">{{ number_format($counts['scamfree']) }}</div>
                         </div>
                         <div class="sf-kpi-icon">
-                            <i class="ti ti-shield-check"></i>
+                            <i class="ti ti-archive"></i>
                         </div>
                     </div>
                 </div>
@@ -83,11 +83,11 @@
             <div>
                 <h3 class="card-title">
                     @if ($activePlatform === ChatbotLead::PLATFORM_SCAMFREE)
-                        ScamFree India chatbot enquiries
+                        Archived legacy platform enquiries
                     @elseif ($activePlatform === ChatbotLead::PLATFORM_VELANTRIO)
-                        Velantrio Ventures chatbot enquiries
+                        Velantrio Ventures AI enquiries
                     @else
-                        Visitor enquiries captured across both platforms
+                        Visitor enquiries captured by AI Assistants
                     @endif
                 </h3>
             </div>
@@ -99,7 +99,7 @@
                 </a>
                 <a href="{{ route('admin.settings.chatbot.leads', ['platform' => ChatbotLead::PLATFORM_SCAMFREE]) }}"
                     class="btn btn-sm {{ $activePlatform === ChatbotLead::PLATFORM_SCAMFREE ? 'btn-primary' : 'btn-outline-primary' }}">
-                    <i class="ti ti-shield-check me-1"></i>ScamFree ({{ number_format($counts['scamfree']) }})
+                    <i class="ti ti-archive me-1"></i>Archive ({{ number_format($counts['scamfree']) }})
                 </a>
                 <a href="{{ route('admin.settings.chatbot.leads', ['platform' => ChatbotLead::PLATFORM_VELANTRIO]) }}"
                     class="btn btn-sm {{ $activePlatform === ChatbotLead::PLATFORM_VELANTRIO ? 'btn-primary' : 'btn-outline-primary' }}">
@@ -187,11 +187,11 @@
                         <tr>
                             <td colspan="6" class="text-center text-muted py-5">
                                 @if ($activePlatform === ChatbotLead::PLATFORM_SCAMFREE)
-                                    No ScamFree India chatbot leads have been captured yet.
+                                    No archived chatbot leads found.
                                 @elseif ($activePlatform === ChatbotLead::PLATFORM_VELANTRIO)
-                                    No Velantrio Ventures chatbot leads have been captured yet.
+                                    No Velantrio Ventures AI leads have been captured yet.
                                 @else
-                                    No chatbot leads have been captured yet.
+                                    No AI chatbot leads have been captured yet.
                                 @endif
                             </td>
                         </tr>

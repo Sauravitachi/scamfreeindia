@@ -26,5 +26,11 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\ScamLead::observe(\App\Observers\ScamLeadObserver::class);
         \App\Models\LawyerLead::observe(\App\Observers\ScamLeadObserver::class);
         \App\Models\VltradingLead::observe(\App\Observers\ScamLeadObserver::class);
+
+        \Spatie\Activitylog\Models\Activity::saving(function (\Spatie\Activitylog\Models\Activity $activity) {
+            if (! $activity->getExtraProperty('ip_address') && app()->bound('request')) {
+                $activity->properties = $activity->properties->put('ip_address', request()->ip());
+            }
+        });
     }
 }

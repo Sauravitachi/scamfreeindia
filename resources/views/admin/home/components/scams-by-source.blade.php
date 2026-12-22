@@ -1,8 +1,8 @@
 <div class="card">
   <div class="card-body">
     <h4 class="card-title fs-2 fw-normal mb-4">
-        <i class="ti ti-location-pin me-2"></i>
-        Cases by source
+        <i class="ti ti-radar me-2 text-primary"></i>
+        Deals by Channel
     </h4>
       <div id="scams-by-source-pie-chart" style="height: 320px;"></div>
   </div>

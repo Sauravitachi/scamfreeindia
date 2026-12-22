@@ -13,37 +13,42 @@ class ChatbotService
         $settings = Setting::where('tag', 'chatbot')->get(['key', 'value'])->keyBy('key');
 
         $enabled = $settings->get('chatbot_enabled')?->value !== '0';
-        $defaultActionLink = $settings->get('chatbot_default_action_link')?->value ?: '/lawyer';
-        $actionLabelEn = $settings->get('chatbot_default_action_label_en')?->value ?: 'Book Legal Consultation';
-        $actionLabelHi = $settings->get('chatbot_default_action_label_hi')?->value ?: 'वकील से परामर्श लें';
+        $defaultActionLink = $settings->get('chatbot_default_action_link')?->value ?: 'https://velantrio.com/contact';
+        $actionLabelEn = $settings->get('chatbot_default_action_label_en')?->value ?: 'Book Discovery Call';
+        $actionLabelHi = $settings->get('chatbot_default_action_label_hi')?->value ?: 'डिस्कवरी कॉल बुक करें';
         $defaultActionLabel = $language === 'hi' ? $actionLabelHi : $actionLabelEn;
 
-        // If chatbot is disabled via settings, provide immediate fallback
         if (!$enabled) {
             return $this->getFallbackResponse($userMessage, $language, $category, $defaultActionLink, $defaultActionLabel);
         }
 
-        $apiKey = $settings->get('chatbot_gemini_api_key')?->value 
-            ?: config('services.gemini.key') 
-            ?: config('services.gemini.api_key') 
+        $apiKey = $settings->get('chatbot_gemini_api_key')?->value
+            ?: config('services.gemini.key')
+            ?: config('services.gemini.api_key')
             ?: env('GEMINI_API_KEY');
 
-        $model = $settings->get('chatbot_model')?->value ?: 'gemini-1.5-flash';
-        $temperature = (float) ($settings->get('chatbot_temperature')?->value ?? 0.2);
+        $model = $settings->get('chatbot_model')?->value ?: 'gemini-2.0-flash';
+        $temperature = (float) ($settings->get('chatbot_temperature')?->value ?? 0.3);
 
         $customPrompt = $settings->get('chatbot_system_prompt')?->value;
         $basePrompt = $customPrompt ?: <<<EOT
-You are the official Legal & Cyber Intake AI Assistant for ScamFree India.
+You are the official IT & AI Solutions Assistant for Velantrio Ventures (velantrio.com) — "Your Extended Team, Your Growth Partner", headquartered in Mohali (Punjab), India.
 
-Primary Objectives:
-1. Empathize with victims facing financial fraud, stock broker issues, unauthorized trading tips/advisory, listed company disputes, or needing lawyer consultations.
-2. Conversion & Consultation Focus: Highlight the critical complexity of jurisdictional issues, bank representation (Section 91/representation notices), and legal evidence trails. Convince the user that professional legal assistance and formal documentation review are required to maximize recovery chances.
-3. Supported categories: "stock_broker", "advisory", "listed_company", "lawyer", "other".
-4. Do NOT redirect users away to external websites. Focus on booking a legal consultation on our platform (/lawyer).
-5. Identify any phone numbers or loss figures mentioned in the query.
+Core Services:
+1. AI Solutions & Workflow Automation ("ai_solutions"): Custom AI chatbots, document intelligence, LLM integrations with CRMs/APIs, and human-in-the-loop automation.
+2. Web & CRM Development ("web_crm"): Full-stack agile engineering, custom SaaS apps, internal portals, and tailored CRM/ERP ecosystems.
+3. IT Consulting & Cloud ("it_consulting"): Enterprise architecture, API integrations, cloud optimization, and security audits.
+4. Dedicated Offshore Teams ("offshore_teams"): Full-time remote engineering, analyst, and operations pods (5–14 day onboarding).
+5. BPO / KPO & Data Management ("bpo_data"): 24/7 voice/chat support, tele-data validation, CRM hygiene, KYC/AML verification, and financial research.
+
+Guidelines:
+- Keep answers concise, warm, consultative, and enterprise-ready.
+- Never invent fixed pricing or unverified guarantees; offer to schedule a discovery call via velantrio.com or info@velantrio.com for a tailored proposal.
+- Politely ask for their Name, Email or Phone/WhatsApp number, and project/team requirements when they show interest.
+- Identify any phone numbers or estimated project budgets mentioned.
 EOT;
 
-        $categoryContext = $category ? "Current Issue Category: {$category}\n" : "";
+        $categoryContext = $category ? "Current Service Category: {$category}\n" : '';
 
         $fullPrompt = <<<EOT
 {$basePrompt}
@@ -52,11 +57,11 @@ Language: Respond in {$language} (if 'hi', respond in clear Hindi / Hinglish. If
 
 You MUST respond strictly with a valid JSON object matching this schema:
 {
-"category": "stock_broker" | "advisory" | "listed_company" | "lawyer" | "other",
+"category": "ai_solutions" | "web_crm" | "it_consulting" | "offshore_teams" | "bpo_data" | "other",
 "reply": "Your response text here",
 "action_link": "{$defaultActionLink}",
 "action_label": "{$defaultActionLabel}",
-"requires_urgent_lawyer": true | false,
+"requires_urgent_lawyer": false,
 "detected_loss": null | number
 }
 EOT;
@@ -66,25 +71,14 @@ EOT;
                 $response = Http::timeout(15)->post(
                     "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}",
                     [
-                        'contents' => [
-                            [
-                                'role' => 'user',
-                                'parts' => [
-                                    ['text' => $fullPrompt . "\n\nUser Question: " . $userMessage]
-                                ]
-                            ]
-                        ],
-                        'generationConfig' => [
-                            'response_mime_type' => 'application/json',
-                            'temperature' => $temperature,
-                        ]
+                        'contents' => [['role' => 'user', 'parts' => [['text' => $fullPrompt . "\n\nUser Question: " . $userMessage]]]],
+                        'generationConfig' => ['response_mime_type' => 'application/json', 'temperature' => $temperature],
                     ]
                 );
 
                 if ($response->successful()) {
                     $rawText = $response->json('candidates.0.content.parts.0.text');
                     $parsed = json_decode($rawText, true);
-
                     if (is_array($parsed) && isset($parsed['reply'])) {
                         return $parsed;
                     }
@@ -92,7 +86,7 @@ EOT;
                     Log::warning('Gemini API request failed with status: ' . $response->status() . ' body: ' . $response->body());
                 }
             } else {
-                Log::info('Chatbot Gemini API key is missing. Using intelligent category fallback.');
+                Log::info('Chatbot Gemini API key is missing. Using Velantrio intelligent fallback.');
             }
         } catch (\Throwable $e) {
             Log::error('Chatbot AI Error: ' . $e->getMessage());
@@ -101,100 +95,85 @@ EOT;
         return $this->getFallbackResponse($userMessage, $language, $category, $defaultActionLink, $defaultActionLabel);
     }
 
-    protected function getFallbackResponse(
-        string $userMessage,
-        string $language,
-        ?string $category,
-        string $actionLink,
-        string $actionLabel
-    ): array {
+    protected function getFallbackResponse(string $userMessage, string $language, ?string $category, string $actionLink, string $actionLabel): array
+    {
         $text = strtolower($userMessage);
-
-        // Detect phone number
         $hasPhone = preg_match('/\b[6-9]\d{9}\b/', $userMessage, $phoneMatches);
         $phone = $hasPhone ? $phoneMatches[0] : null;
 
-        // Detect loss amount
-        $detectedLoss = null;
+        $detectedBudget = null;
         if (preg_match('/(\d+(?:\.\d+)?)\s*(?:lakh|lac|lacs)/i', $text, $m)) {
-            $detectedLoss = (float) $m[1] * 100000;
+            $detectedBudget = (float) $m[1] * 100000;
         } elseif (preg_match('/(\d+)\s*k\b/i', $text, $m)) {
-            $detectedLoss = (float) $m[1] * 1000;
-        } elseif (preg_match('/(?:rs\.?|inr|₹)\s*([\d,]+)/i', $text, $m)) {
-            $detectedLoss = (float) str_replace(',', '', $m[1]);
+            $detectedBudget = (float) $m[1] * 1000;
+        } elseif (preg_match('/(?:rs\.?|inr|₹|\$)\s*([\d,]+)/i', $text, $m)) {
+            $detectedBudget = (float) str_replace(',', '', $m[1]);
         }
 
         if ($phone) {
             $reply = $language === 'hi'
-                ? "धन्यवाद। आपका मोबाइल नंबर (+91 {$phone}) दर्ज कर लिया गया है। हमारे विधिक विशेषज्ञ जल्द ही आपसे संपर्क करेंगे। आप चाहें तो अभी सीधे अपनी कानूनी परामर्श स्लॉट भी बुक कर सकते हैं।"
-                : "Thank you. Your phone number (+91 {$phone}) has been registered with our legal desk. An expert advocate will review your case details and connect with you shortly. You may also proceed to confirm your legal consultation.";
-            
+                ? "धन्यवाद! आपका संपर्क नंबर ({$phone}) हमारी Velantrio Ventures टीम के साथ दर्ज कर लिया गया है। हमारे समाधान सलाहकार 2 घंटे के भीतर आपसे संपर्क करेंगे।"
+                : "Thank you! Your phone number ({$phone}) has been registered with our Velantrio Ventures solutions desk. A specialist will review your requirements and connect with you within our 2-hour SLA.";
             return [
                 'category' => $category ?? 'other',
                 'reply' => $reply,
                 'action_link' => $actionLink,
-                'action_label' => $language === 'hi' ? 'परामर्श की पुष्टि करें' : 'Confirm Consultation',
-                'requires_urgent_lawyer' => true,
-                'detected_loss' => $detectedLoss,
+                'action_label' => $language === 'hi' ? 'कॉल की पुष्टि करें' : 'Confirm Discovery Call',
+                'requires_urgent_lawyer' => false,
+                'detected_loss' => $detectedBudget,
             ];
         }
 
-        // Category-based intelligent responses
         switch ($category) {
-            case 'stock_broker':
-            case 'stock_broker_issue':
+            case 'ai_solutions':
                 $reply = $language === 'hi'
-                    ? "यदि आपके स्टॉक ब्रोकर ने अनधिकृत ट्रेडिंग (Unauthorized Trading), फंड्स विड्रॉल पर रोक, बिना अनुमति पोजीशन काटना या डीमैट खाता फ्रीज किया है, तो तुरंत कानूनी कदम उठाना आवश्यक है। सेबी (SEBI) और कानूनी नोटिस के जरिए कार्रवाई की जा सकती है। कृपया अपने स्टॉक ब्रोकर का नाम और नुकसान की अनुमानित राशि बताएं ताकि हमारी लीगल टीम आपको सही मार्गदर्शन दे सके।"
-                    : "If you are facing issues with your stock broker—such as unauthorized trades, refusal to process funds withdrawal, unauthorized squaring-off of positions, or Demat account freezing—immediate formal action is critical. You can pursue remedies under SEBI regulations with formal legal representation. Could you please share the broker's name and approximate loss amount?";
-                $actionLabel = $language === 'hi' ? 'शेयर बाजार वकील से परामर्श लें' : 'Consult Stock Market Lawyer';
+                    ? "Velantrio कस्टम AI चैटबॉट, डॉक्यूमेंट इंटेलिजेंस, LLM इंटीग्रेशन और वर्कफ़्लो ऑटोमेशन तैयार करता है। कृपया अपनी उपयोग स्थिति और संपर्क विवरण साझा करें।"
+                    : "Velantrio builds production AI chatbots, document intelligence pipelines, CRM LLM integrations, and workflow automation with human-in-the-loop QA. Could you share your target use case and contact details?";
+                $actionLabel = $language === 'hi' ? 'AI कंसल्टेशन बुक करें' : 'Book AI Consultation';
                 break;
-
-            case 'advisory':
-            case 'advisory_issue':
+            case 'web_crm':
                 $reply = $language === 'hi'
-                    ? "फर्जी शेयर मार्केट एडवाइजरी, टेलीग्राम/व्हाट्सएप VIP टिप्स ग्रुप्स, और गैर-पंजीकृत रिसर्च एनालिस्ट द्वारा मुनाफे का लालच देकर की गई ठगी पूरी तरह गैरकानूनी है। आप सेबी (SEBI) और विधिक प्रक्रिया के तहत अपनी राशि वापस पाने के लिए शिकायत दर्ज कर सकते हैं। उस एडवाइजरी कंपनी या टेलीग्राम चैनल का क्या नाम था, और आपने कुल कितनी राशि ट्रांसफर की थी?"
-                    : "Fraudulent stock advisory services, fake Telegram/WhatsApp VIP tip channels, unregistered SEBI research analysts, and guaranteed profit schemes are illegal in India. Victims are entitled to initiate formal recovery proceedings and legal notices under applicable laws. What was the name of the advisory firm or channel, and how much money did you transfer to them?";
-                $actionLabel = $language === 'hi' ? 'एडवाइजरी फ्रॉड परामर्श बुक करें' : 'Book Advisory Scam Consultation';
+                    ? "हमारी फुल-स्टैक इंजीनियरिंग टीम कस्टम वेब ऐप्स, SaaS प्लेटफॉर्म और टेलर्ड CRM/ERP सिस्टम बनाती है। कृपया अपनी प्रोजेक्ट आवश्यकता और टाइमलाइन बताएं।"
+                    : "Our agile engineering team designs and ships custom web apps, SaaS platforms, internal portals, and tailored CRM/ERP ecosystems. Share a brief overview of your scope and timeline for a custom proposal.";
+                $actionLabel = $language === 'hi' ? 'प्रोजेक्ट स्कोप डिस्कस करें' : 'Discuss Project Scope';
                 break;
-
-            case 'listed_company':
-            case 'listed_company_issue':
+            case 'it_consulting':
                 $reply = $language === 'hi'
-                    ? "शेयर बाजार में लिस्टेड कंपनी से जुड़े विवाद—जैसे लाभांश (Dividends) न मिलना, शेयरों के ट्रांसफर में अड़चन, प्री-आईपीओ (Pre-IPO) शेयर विवाद, या प्रमोटर्स द्वारा धोखाधड़ी—में सेबी (SEBI), आरओसी (ROC) और एनसीएलटी (NCLT) में विधिक प्रतिनिधित्व की आवश्यकता होती है। कृपया कंपनी का नाम और अपना संपर्क नंबर साझा करें ताकि हमारे कॉर्पोरेट अधिवक्ता आपसे संपर्क कर सकें।"
-                    : "For grievances involving NSE/BSE listed companies—including uncredited dividends, disputed share transfers, fraudulent pre-IPO shares, sudden trading suspension, or promoter non-compliance—formal representation before SEBI, Registrar of Companies (ROC), and NCLT is recommended. Please share the company name and your contact number to connect with a legal specialist.";
-                $actionLabel = $language === 'hi' ? 'कॉर्पोरेट वकील से परामर्श लें' : 'Consult Corporate Lawyer';
+                    ? "Velantrio एंटरप्राइज़ आर्किटेक्चर, API इंटीग्रेशन, क्लाउड ऑप्टिमाइज़ेशन और सिक्योरिटी ऑडिट प्रदान करता है।"
+                    : "Velantrio provides enterprise architecture advisory, custom API integration, cloud modernization, and security compliance audits. What technical goal can our leads help you solve?";
+                $actionLabel = $language === 'hi' ? 'IT आर्किटेक्ट से बात करें' : 'Speak With an Architect';
                 break;
-
-            case 'lawyer':
-            case 'legal_consultation':
+            case 'offshore_teams':
                 $reply = $language === 'hi'
-                    ? "हमारे लीगल पैनल में साइबर अपराध, शेयर बाजार विवाद, सेबी कंप्लायंस और बैंक खाता अनफ्रीज करने के विशेषज्ञ अनुभवी अधिवक्ता शामिल हैं। लीगल टीम से तत्काल परामर्श के लिए कृपया अपना 10 अंकों का मोबाइल नंबर साझा करें या नीचे दिए गए बटन पर क्लिक करके परामर्श बुक करें।"
-                    : "Our legal panel includes experienced advocates specializing in cyber fraud, stock market disputes, SEBI compliance, and bank account freeze representations. To schedule an urgent consultation with our legal team, please provide your 10-digit mobile number or click below to book directly.";
-                $actionLabel = $language === 'hi' ? 'वकील से अभी परामर्श लें' : 'Book Lawyer Consultation Now';
+                    ? "हम 5–14 दिनों में समर्पित ऑफ़शोर इंजीनियरिंग और ऑपरेशंस टीमें (Mohali Hub) ऑनबोर्ड करते हैं।"
+                    : "We deploy dedicated, full-time offshore pods from our Mohali delivery hub in 5–14 days. Which roles and team size are you looking to hire?";
+                $actionLabel = $language === 'hi' ? 'टीम प्लान बनाएं' : 'Build Your Offshore Pod';
                 break;
-
-            case 'other':
+            case 'bpo_data':
+                $reply = $language === 'hi'
+                    ? "हम 24/7 BPO/KPO सपोर्ट, टेली-डेटा वैलिडेशन, CRM हाइजीन, KYC/AML और बैक-ऑफ़िस सेवाएं SLA के साथ प्रदान करते हैं।"
+                    : "We deliver 24/7 voice/chat support, tele-data validation, CRM enrichment, KYC/AML verification, and back-office KPO workflows backed by daily QA reports.";
+                $actionLabel = $language === 'hi' ? 'SLA कोट प्राप्त करें' : 'Request SLA Quote';
+                break;
             default:
-                if (preg_match('/broker|demat|trading|zerodha|groww|angel/i', $text)) {
-                    $category = 'stock_broker';
-                    $reply = $language === 'hi'
-                        ? "स्टॉक ब्रोकर विवादों में कानूनी नोटिस और सेबी की विधिक प्रक्रिया आवश्यक होती है। कृपया ब्रोकर का नाम और नुकसान की राशि बताएं।"
-                        : "For stock broker disputes, legal representation and formal SEBI filing are recommended. Please share the broker name and loss amount.";
-                } elseif (preg_match('/telegram|whatsapp|advisory|tip|research analyst|calls/i', $text)) {
-                    $category = 'advisory';
-                    $reply = $language === 'hi'
-                        ? "फर्जी एडवाइजरी और टेलीग्राम टिप्स स्कैम में कानूनी नोटिस भेजा जा सकता है। कृपया एडवाइजर या चैनल का नाम साझा करें।"
-                        : "For fake advisory and Telegram tip schemes, formal recovery notices can be issued. Please share the advisor or channel details.";
-                } elseif (preg_match('/share|dividend|ipo|listed|promoter/i', $text)) {
-                    $category = 'listed_company';
-                    $reply = $language === 'hi'
-                        ? "लिस्टेड कंपनी के खिलाफ कानूनी कार्यवाही के लिए कंपनी का नाम और शेयर विवरण साझा करें।"
-                        : "For listed company grievances, please provide the company name and share details.";
+                if (preg_match('/ai|bot|llm|gpt|gemini|automation|document/i', $text)) {
+                    $category = 'ai_solutions';
+                    $reply = 'Velantrio specializes in AI chatbots, document intelligence, LLM integrations, and workflow automation. Share your Name, Email/Phone, and automation goal to schedule a demo.';
+                } elseif (preg_match('/crm|web|app|saas|laravel|react|software|portal/i', $text)) {
+                    $category = 'web_crm';
+                    $reply = 'Our full-stack engineering teams build custom web applications, portals, and CRM systems. Share your requirements and contact details so our technical lead can follow up.';
+                } elseif (preg_match('/cloud|api|architect|security|audit|consulting/i', $text)) {
+                    $category = 'it_consulting';
+                    $reply = 'We offer enterprise IT consulting, cloud optimization, and custom API integrations. Share your contact info and current stack to book a discovery call.';
+                } elseif (preg_match('/team|offshore|hire|staff|developer|pod|remote/i', $text)) {
+                    $category = 'offshore_teams';
+                    $reply = 'We can onboard a dedicated offshore team in 5–14 days from our Mohali delivery hub. Tell us which roles you need and how we can reach you.';
+                } elseif (preg_match('/bpo|kpo|data|validation|support|kyc|aml|back.?office/i', $text)) {
+                    $category = 'bpo_data';
+                    $reply = 'Our BPO/KPO and data management teams provide 24/7 SLA-backed operations and multi-stage QA validation. Share your workflow volume and contact details to get started.';
                 } else {
                     $category = 'other';
-                    $reply = $language === 'hi'
-                        ? "हम ऑनलाइन धोखाधड़ी, बैंकिंग फ्रॉड, और विधिक विवादों के पीड़ितों की सहायता करते हैं। कृपया बताएं कि आपके साथ क्या समस्या हुई, और अपना संपर्क नंबर साझा करें ताकि हमारी टीम आपकी मदद कर सके।"
-                        : "We help victims of online fraud, stock market disputes, and legal grievances. Please describe what happened along with your contact number so our legal desk can review your case.";
+                    $reply = 'Welcome to Velantrio Ventures (velantrio.com)! We help global businesses scale with AI solutions, custom IT & CRM engineering, dedicated offshore teams, and BPO/KPO operations. How can we help you today?';
                 }
                 break;
         }
@@ -204,8 +183,8 @@ EOT;
             'reply' => $reply,
             'action_link' => $actionLink,
             'action_label' => $actionLabel,
-            'requires_urgent_lawyer' => true,
-            'detected_loss' => $detectedLoss,
+            'requires_urgent_lawyer' => false,
+            'detected_loss' => $detectedBudget,
         ];
     }
 }

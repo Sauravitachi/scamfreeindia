@@ -1,12 +1,12 @@
-<aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
+<aside class="navbar navbar-vertical navbar-expand-lg vt-sidebar" data-bs-theme="dark">
     <div class="container-fluid">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu"
             aria-controls="sidebar-menu" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="navbar-brand navbar-brand-autodark">
-            <a href="{{ route('admin.home') }}" class="text-white mt-2">
-                {{ config('settings.brand_name') }}
+            <a href="{{ route('admin.home') }}" class="text-decoration-none">
+                <x-velantrio-logo variant="light" size="md" subtitle="IT &amp; AI CRM" />
             </a>
         </div>
         <div class="navbar-nav flex-row d-lg-none">
@@ -69,6 +69,13 @@
                 @endforeach
 
             </ul>
+            <div class="vt-sidebar-footer d-none d-lg-block mt-4">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="vt-status-dot"></span>
+                    <span class="fw-semibold text-white">AI Engine Online</span>
+                </div>
+                <div style="opacity: 0.72;">{{ config('settings.brand_domain') }} &bull; Mohali Hub</div>
+            </div>
         </div>
     </div>
 </aside>

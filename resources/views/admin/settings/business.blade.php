@@ -51,7 +51,7 @@
             <div class="card mb-3">
                 <div class="card-body">
                     <h4 class="card-title">
-                        Freeze Settings for 'null' Status <span class="text-secondary">(Drafting)</span>
+                        Freeze Settings for 'null' Stage <span class="text-secondary">(Delivery / AI)</span>
                     </h4>
                     <div class="row">
                         <div class="col-lg-4">
@@ -71,7 +71,7 @@
             <div class="card mb-3">
                 <div class="card-body">
                     <h4 class="card-title">
-                        Enquiry/Escalation Freeze <span class="text-secondary">(Drafting)</span>
+                        Enquiry / Escalation SLA Freeze <span class="text-secondary">(Delivery)</span>
                     </h4>
                     <div class="row">
                         <div class="col-lg-6">
@@ -92,23 +92,23 @@
             <div class="card mb-3">
                 <div class="card-body">
                     <h4 class="card-title">
-                        Auto Case Assign <span class="text-secondary">(Sales)</span>
+                        Auto Project/Deal Assign <span class="text-secondary">(Sales)</span>
                     </h4>
                     <div class="row">
                         <div class="col-lg-4">
-                            <x-admin.input type='number' step='1' label='Theshold Case Count' name='sales_auto_case_assign:threshold_case_count' placeholder='Enter hours' :value="$settings->get('sales_auto_case_assign:threshold_case_count')?->value"  />
+                            <x-admin.input type='number' step='1' label='Threshold Deal Count' name='sales_auto_case_assign:threshold_case_count' placeholder='Enter count' :value="$settings->get('sales_auto_case_assign:threshold_case_count')?->value"  />
                         </div>
                         <div class="col-lg-4">
                             <x-admin.input type='number' step='1' label='Achieve in hours' name='sales_auto_case_assign:achieve_in_hours' placeholder='Enter number' :value="$settings->get('sales_auto_case_assign:achieve_in_hours')?->value" />
                         </div>
                         <div class="col-lg-4">
-                            <x-admin.input type='number' step='1' label='New cases count' name='sales_auto_case_assign:new_cases_count' placeholder='Enter number' :value="$settings->get('sales_auto_case_assign:new_cases_count')?->value" />
+                            <x-admin.input type='number' step='1' label='New Deals Count' name='sales_auto_case_assign:new_cases_count' placeholder='Enter number' :value="$settings->get('sales_auto_case_assign:new_cases_count')?->value" />
                         </div>
                         <div class="col-lg-6">
-                            <x-admin.input label='Assign Fresh Cases From Date (Empty means - all time)' class='date_range_picker' name='sales_auto_case_assign:fresh_cases_date_range' :value="$settings->get('sales_auto_case_assign:fresh_cases_date_range')?->value" />
+                            <x-admin.input label='Assign Fresh Deals From Date (Empty means - all time)' class='date_range_picker' name='sales_auto_case_assign:fresh_cases_date_range' :value="$settings->get('sales_auto_case_assign:fresh_cases_date_range')?->value" />
                         </div>
                         <div class="col-lg-6">
-                            <x-admin.input label='Cases (Scam Amount >=) - Empty means no limitation' type='' name='sales_auto_case_assign:lb_scam_amount' placeholder='Enter amount' :value="$settings->get('sales_auto_case_assign:lb_scam_amount')?->value" />
+                            <x-admin.input label='Deals (Min Value >=) - Empty means no limit' type='' name='sales_auto_case_assign:lb_scam_amount' placeholder='Enter amount' :value="$settings->get('sales_auto_case_assign:lb_scam_amount')?->value" />
                             <x-admin.checkbox name='sales_auto_case_assign:allow_null_amount' label='Allow Null Amount' value='1' :checked="$settings->get('sales_auto_case_assign:allow_null_amount')?->value" />
                         </div>
                         <div class="col-12">

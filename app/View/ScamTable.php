@@ -22,7 +22,7 @@ class ScamTable
         if ($userType === 'sales') {
             return 'Sales Assigned At';
         } elseif ($userType === 'drafting') {
-            return 'Drafting Assigned At';
+            return 'Delivery Assigned At';
         }
 
        

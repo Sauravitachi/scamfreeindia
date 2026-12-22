@@ -14,7 +14,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="_token" content="{{ csrf_token() }}" id="csrf">
     <meta name="login-url" content="{{ route('admin.auth.login') }}">
-    <title>{{ $pageTitle ?? 'Dashboard' }} | Dashboard | {{ config('settings.brand_name') }}</title>
+    <title>{{ $pageTitle ?? 'Dashboard' }} | {{ config('settings.brand_name') }} — {{ config('settings.brand_company') }}</title>
     <!-- CSS files -->
     <link href="{{ asset('assets/theme/css/tabler.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('assets/theme/css/tabler-flags.min.css') }}" rel="stylesheet" />
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify/dist/simple-notify.css" />
     <link rel="stylesheet" href="{{ asset('assets/theme/style.css') . '?v=' . $assetsVersion }}">
+    <link rel="stylesheet" href="{{ asset('assets/theme/velantrio.css') . '?v=' . $assetsVersion }}">
     <link rel="stylesheet" href="{{ asset('assets/theme/loaders.css') . '?v=' . $assetsVersion }}">
 
     <link rel="icon" href="{{ asset('assets/theme/img/favicon.ico') . '?v=' . $assetsVersion }}"

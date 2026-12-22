@@ -2,15 +2,15 @@
 @use(App\Enums\PreferenceKey)
 
 <header
-    class="navbar navbar-expand-md {{ auth()->user()->preferencesMap->get(PreferenceKey::MENU_LAYOUT->value, 'vertical') === 'vertical' ? 'd-none d-lg-flex d-print-none' : 'd-flex d-lg-none' }}">
+    class="navbar navbar-expand-md vt-header {{ auth()->user()->preferencesMap->get(PreferenceKey::MENU_LAYOUT->value, 'vertical') === 'vertical' ? 'd-none d-lg-flex d-print-none' : 'd-flex d-lg-none' }}">
     <div class="container-xl">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu"
             aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="navbar-brand navbar-brand-autodark">
-            <a href="{{ route('admin.home') }}" class="mt-2">
-                {{ config('settings.brand_name') }}
+            <a href="{{ route('admin.home') }}" class="text-decoration-none">
+                <x-velantrio-logo variant="dark" size="sm" />
             </a>
         </div>
         <div class="navbar-nav flex-row order-md-last">
@@ -49,22 +49,11 @@
 
         </div>
         <div class="collapse navbar-collapse" id="navbar-menu">
-            <div>
-                {{-- <form action="./" method="get" autocomplete="off" novalidate="">
-                    <div class="input-icon">
-                        <span class="input-icon-addon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="icon">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                                <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
-                                <path d="M21 21l-6 -6"></path>
-                            </svg>
-                        </span>
-                        <input type="text" value="" class="form-control" placeholder="Search…"
-                            aria-label="Search in website">
-                    </div>
-                </form> --}}
+            <div class="d-flex align-items-center gap-2">
+                <span class="vt-env-pill">
+                    <i class="ti ti-sparkles"></i>
+                    {{ config('settings.brand_company') }} &bull; {{ config('settings.brand_subtitle') }}
+                </span>
             </div>
         </div>
     </div>

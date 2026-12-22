@@ -29,7 +29,7 @@
 <div>
     <h3>
         <i class="ti ti-corner-up-right"></i>
-        Manage Scam Update Fields
+        Manage Stage Update Fields
         <x-admin.button label='Add Field' class="btn-sm float-end add-field-btn" variant='warning' icon='ti ti-plus' />
     </h3>
     <div class="my-4" id="update-field-section">

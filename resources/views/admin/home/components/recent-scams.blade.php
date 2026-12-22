@@ -1,8 +1,8 @@
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h4 class="card-title fs-2 fw-normal">
-            <i class="ti ti-clock-hour-2 me-2"></i>
-            Recent cases
+            <i class="ti ti-clock-hour-2 me-2 text-primary"></i>
+            Recent Projects &amp; Deals
         </h4>
         <a href="{{ route('admin.scams.index') }}">
             <i class="ti ti-link"></i>
@@ -14,9 +14,9 @@
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Customer</th>
-                    <th class="text-center">Scam</th>
-                    <th class="text-end">Assignee</th>
+                    <th>Client</th>
+                    <th class="text-center">Service / Value</th>
+                    <th class="text-end">Owner</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,11 +36,11 @@
                         </td>
                         <td class="text-end text-secondary fs-5">
                             @if ($scam->salesAssignee)
-                                Sales Executive : <span class="fw-bold">{{ $scam->salesAssignee->name_with_username }}</span>
+                                Sales Lead : <span class="fw-bold">{{ $scam->salesAssignee->name_with_username }}</span>
                             @endif
                             <br />
                             @if ($scam->draftingAssignee)
-                                Drafting Executive : <span class="fw-bold">{{ $scam->draftingAssignee->name_with_username }}</span>
+                                Delivery Lead : <span class="fw-bold">{{ $scam->draftingAssignee->name_with_username }}</span>
                             @endif
                         </td>
                     </tr>
@@ -79,7 +79,7 @@
                 Popup.askConfirmation({
                     variant: 'warning',
                     icon: 'ti ti-alert-circle',
-                    message: `You are about to approve this case ${type} status.`,
+                    message: `You are about to approve this project ${type === 'drafting' ? 'delivery' : type} stage.`,
                     onConfirm: async function() {
                         await $.post(url, {
                             type,

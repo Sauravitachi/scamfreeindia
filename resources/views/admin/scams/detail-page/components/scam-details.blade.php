@@ -3,7 +3,7 @@
 <div class="card mb-3">
     <div class="card-body">
         <div class="h2 card-title">
-            Scam Details
+            Project / Deal Details
         </div>
         <div class="h3 mt-3">
             @if ($trackId = $scam->track_id)

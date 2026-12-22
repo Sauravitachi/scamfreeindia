@@ -26,7 +26,8 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(to bottom right, #EEE, #AAA);
+            background: radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.25), transparent 50%), radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.18), transparent 50%), #0b1120;
+            color: #e2e8f0;
         }
 
         .message {
@@ -150,7 +151,7 @@
     <div class="lock"></div>
     <div class="message">
         <h1>Access to this page is restricted</h1>
-        <p>Please check with the site admin if you believe this is a mistake.</p>
+        <p>Please check with the {{ config('settings.brand_company') }} administrator if you believe this is a mistake.</p>
         <hr>
         <p>Currently logged in as <strong>{{ auth()->user()?->nameWithUsername }}</strong></p>
         <div class="button-group">

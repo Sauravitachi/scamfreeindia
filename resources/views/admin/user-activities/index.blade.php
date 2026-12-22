@@ -113,8 +113,11 @@
                     {
                         data: 'ip_address',
                         name: 'ip_address',
+                        orderable: false,
+                        searchable: false,
+                        defaultContent: '',
                         render: function(data, type, row, meta) {
-                            return data;
+                            return data ?? noContentText();
                         }
                     },
                     {

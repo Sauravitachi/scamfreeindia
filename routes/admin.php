@@ -204,7 +204,7 @@ $routes = function () {
 };
 
 if (app()->environment('production')) {
-    Route::domain('scamfreeindia.com')->name('admin.')->group($routes);
+    Route::domain(env('ADMIN_DOMAIN', 'crm.velantrio.com'))->name('admin.')->group($routes);
 } else {
     Route::prefix('admin')->name('admin.')->group($routes);
 }

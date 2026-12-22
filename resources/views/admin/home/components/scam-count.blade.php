@@ -1,7 +1,7 @@
 <div class="card">
     <div class="card-body">
         <div class="d-flex align-items-center justify-content-between">
-            <div class="fs-3 subheader">Total Cases</div>
+            <div class="fs-3 subheader">Project &amp; Deal Intake</div>
             <x-admin.select class="select2" id="case-count-date-select" :options="[10 => 'Last 10 Days', 30 => 'Last 30 Days', 90 => 'Last 90 Days']" selected="30" />
         </div>
         <div id="scam-count-chart-container" style="height: 170px;">
@@ -86,7 +86,7 @@
                 },
                 series: [
                     {
-                    name: "Cases",
+                    name: "Projects & Deals",
                     data: seriesData,
                     },
                 ],

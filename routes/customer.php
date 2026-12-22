@@ -30,7 +30,7 @@ $routes = function () {
 };
 
 if (app()->environment('production')) {
-    Route::domain('user.scamfreeindia.com')->name('customer.')->group($routes);
+    Route::domain(env('PORTAL_DOMAIN', 'portal.velantrio.com'))->name('customer.')->group($routes);
 } else {
     Route::name('customer.')->group($routes);
 }

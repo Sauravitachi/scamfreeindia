@@ -39,7 +39,7 @@
                     <div class="d-flex mb-3 {{ $msg->role === 'user' ? 'justify-content-end' : 'justify-content-start' }}">
                         <div class="p-2.5 rounded shadow-sm" style="max-width: 82%; font-size: 0.85rem; {{ $msg->role === 'user' ? 'background: #206bc4; color: #fff; border-bottom-right-radius: 2px;' : 'background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 2px;' }}">
                             <div class="d-flex justify-content-between align-items-center mb-1" style="opacity: 0.8; font-size: 0.72rem; font-weight: 600;">
-                                <span>{{ $msg->role === 'user' ? '👤 Victim' : '🤖 ScamFree AI' }}</span>
+                                <span>{{ $msg->role === 'user' ? '👤 Visitor' : '🤖 Velantrio AI' }}</span>
                                 <span class="ml-2">{{ $msg->created_at->format('h:i A') }}</span>
                             </div>
                             <div style="white-space: pre-wrap; line-height: 1.45;">{{ $msg->message }}</div>

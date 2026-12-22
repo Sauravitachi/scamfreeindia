@@ -25,8 +25,8 @@
     <div class="col-lg-3 order-1 order-lg-2">
         <div class="card">
             <div class="card-body">
-                @if($mainScam->draftingAssignee)
-                    Your case manager information:
+                @if($mainScam?->draftingAssignee)
+                    Your dedicated project manager:
                     <br>
                     <div class="mt-3">
                         <h2>{{ $mainScam->draftingAssignee->name }}</h2>
@@ -37,7 +37,7 @@
                     </div>
                 @else
                     <div class="text-muted">
-                        <span class="fs-3">Your case manager will be assigned shortly. Please check back later.</span>
+                        <span class="fs-3">Your dedicated Velantrio project manager will be assigned shortly. Please check back soon.</span>
                     </div>
                 @endif
             </div>
@@ -62,7 +62,7 @@
                             aria-controls="{{ $itemId }}">
                             <div class="d-flex">
                                 <div>
-                                    Case <strong class="mx-1">#{{ $scam->track_id }}</strong>
+                                    Project <strong class="mx-1">#{{ $scam->track_id }}</strong>
                                     @if ($scam->scamType)
                                     (<strong class="mx-1">{{ $scam->scamType->title }}</strong>)
                                     @endif
@@ -71,13 +71,13 @@
                                     @if ($scam->draftingAssignee && $scam->draftingStatus)
                                     - <span class="ms-1">
                                         [ 
-                                            <span class="fw-normal">Status updated to</span>
+                                            <span class="fw-normal">Milestone updated to</span>
                                             <span class="text-decoration-underline">{{ $scam->draftingStatus->title }} </span>
                                             <span class="fw-normal">at {{ format_date($scam->drafting_status_updated_at) }} </span>
                                         ]
                                     </span>
                                     @else
-                                    - <span class="ms-1">Drafting in progress</span>
+                                    - <span class="ms-1">Delivery in progress</span>
                                     @endif
                                 </div>
                             </div>
@@ -133,7 +133,7 @@ aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
         <form class="modal-content" method="POST" action="{{ route('customer.home.raise-enquiry') }}" id="raise-enquiry-form">
             <div class="modal-header">
-                <h5 class="modal-title">Raise Case Enquiry</h5>
+                <h5 class="modal-title">Raise Project Support Enquiry</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">

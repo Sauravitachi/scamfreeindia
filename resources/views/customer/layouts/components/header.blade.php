@@ -4,8 +4,8 @@
 <header class="navbar navbar-expand-md modern-header">
     <div class="container-xl">
         <div class="navbar-brand navbar-brand-autodark">
-            <a href="{{ route('customer.home.index') }}" class="mt-2" style="color:#fff;font-weight:bold;letter-spacing:1px;">
-                {{ config('settings.brand_name') }}
+            <a href="{{ route('customer.home.index') }}" class="text-decoration-none">
+                <x-velantrio-logo variant="light" size="sm" subtitle="Client Portal" />
             </a>
         </div>
         <div class="navbar-nav flex-row order-md-last">
