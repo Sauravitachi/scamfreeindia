@@ -67,7 +67,8 @@ class AdminAccessMiddleware
             return true;
         }
 
-        if (! request()->is('admin/notifications/unread-notifications-count')) {
+        // Background checks are not activity, so they must not keep an idle user logged in
+        if (! request()->is('admin/notifications/unread-notifications-count') && ! request()->routeIs('admin.calls.incoming')) {
             session(['admin_access:last_activity_time' => time()]);
         }
 

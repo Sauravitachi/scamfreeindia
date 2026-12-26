@@ -17,6 +17,8 @@ use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OfficeController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\PreferenceController;
+use App\Http\Controllers\Admin\CallController;
+use App\Http\Controllers\Admin\MeetingController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoleController;
@@ -56,6 +58,15 @@ $routes = function () {
     ])->group(function () {
         Route::get('/', [HomeController::class, 'index'])->name('home');
         Route::get('chat', [HomeController::class, 'chat'])->name('chat');
+        Route::prefix('calls')->as('calls.')->controller(CallController::class)->group(function () {
+            Route::get('incoming', 'incoming')->name('incoming');
+            Route::post('/', 'store')->name('store');
+            Route::get('{call}', 'room')->name('room');
+            Route::post('{call}/sync', 'sync')->name('sync');
+            Route::post('{call}/leave', 'leave')->name('leave');
+            Route::post('{call}/decline', 'decline')->name('decline');
+        });
+        Route::resource('meetings', MeetingController::class)->only('index', 'store', 'destroy');
         Route::resource('permissions', PermissionController::class)->except('create', 'store', 'destroy');
         Route::resource('roles', RoleController::class);
         Route::prefix('users')->as('users.')->controller(UserController::class)->group(function () {

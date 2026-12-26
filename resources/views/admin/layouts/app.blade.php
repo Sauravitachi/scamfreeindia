@@ -225,6 +225,8 @@
 
     @include('admin.layouts.components.sounds')
 
+    @include('admin.layouts.components.calls')
+
     <script>
         window.preferences = @json(auth()->user()->preferencesMap);
     </script>

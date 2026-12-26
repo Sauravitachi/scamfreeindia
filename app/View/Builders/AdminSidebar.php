@@ -14,6 +14,7 @@ class AdminSidebar extends Sidebar
         // Dashboard
         $this->add('dashboard', 'Dashboard', 'ti ti-home', route('admin.home'));
         $this->add('chat', 'Chat Window', 'ti ti-message', route('admin.chat'));
+        $this->add('meetings', 'Meetings', 'ti ti-calendar-event', route('admin.meetings.index'));
 
         // User Management
         if (

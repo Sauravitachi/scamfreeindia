@@ -2,302 +2,282 @@
 
 namespace App\Livewire;
 
-use App\Events\MessageSent;
 use App\Models\Conversation;
+use App\Models\ConversationParticipant;
 use App\Models\Message;
 use App\Models\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\Attributes\On;
 use Livewire\WithFileUploads;
 
 class ChatWindow extends Component
 {
     use WithFileUploads;
-    public ?Conversation $conversation = null;
-    public int $conversationId = 0;
-    public $messages = [];
-    public string $newMessage = '';
-    public $attachment = null;
-    
-    public $users = [];
+
+    public const STICKERS = ['👍', '🙏', '👏', '✅', '😀', '😂', '😍', '🤔', '😢', '😮', '🎉', '🔥', '🚀', '❤️', '⚡', '🤖'];
+
+    protected const IMAGES = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+
+    protected const FILES = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt', 'zip', 'mp3', 'm4a', 'ogg', 'wav', 'mp4', 'mov'];
+
+    protected const PAGE_SIZE = 50;
+
+    // Kept in the address, so a refresh keeps the chat open and the phone's back button closes it
+    #[Url(as: 'user', history: true)]
     public $selectedUserId = null;
-    public ?User $selectedUser = null;
+
     public string $search = '';
 
-    public function mount()
+    public $attachment = null;
+
+    public int $limit = self::PAGE_SIZE;
+
+    public function mount(): void
     {
-        $this->loadUsers();
+        $this->markAsRead();
     }
 
-    public function loadUsers()
-    {
-        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
-        if (!$currentUser) {
-            $this->users = [];
-            return;
-        }
-
-        $allUsers = User::where('id', '!=', $currentUser->id)
-            ->when($this->search, function($query) {
-                $query->where('name', 'like', '%' . $this->search . '%');
-            })
-            ->get();
-
-        $conversations = Conversation::where('is_group', false)
-            ->whereHas('participants', function ($query) use ($currentUser) {
-                $query->where('participant_id', $currentUser->id)
-                      ->where('participant_type', get_class($currentUser));
-            })
-            ->with(['participants', 'messages' => function ($q) {
-                $q->latest()->limit(1);
-            }])
-            ->get();
-
-        $usersList = [];
-        foreach ($allUsers as $user) {
-            $conv = $conversations->first(function ($c) use ($user) {
-                return $c->participants->contains(function ($p) use ($user) {
-                    return $p->participant_id == $user->id && $p->participant_type == User::class;
-                });
-            });
-
-            $lastMessage = $conv ? $conv->messages->first() : null;
-            $lastMessageTime = $lastMessage ? $lastMessage->created_at->timestamp : 0;
-
-            $unreadCount = 0;
-            if ($conv) {
-                $participant = $conv->participants->where('participant_id', $currentUser->id)
-                    ->where('participant_type', get_class($currentUser))
-                    ->first();
-                
-                $unreadCount = $conv->messages()
-                    ->where('created_at', '>', $participant->last_read_at ?? '1970-01-01 00:00:00')
-                    ->where(function($q) use ($currentUser) {
-                        $q->where('sender_id', '!=', $currentUser->id)
-                          ->orWhere('sender_type', '!=', get_class($currentUser));
-                    })
-                    ->count();
-            }
-
-            $usersList[] = [
-                'id' => $user->id,
-                'name' => $user->name,
-                'username' => $user->username,
-                'last_message' => $lastMessage ? $lastMessage->body : null,
-                'last_message_time' => $lastMessageTime,
-                'last_message_date' => $lastMessage ? $lastMessage->created_at->diffForHumans(null, true, true) : null,
-                'has_conversation' => $conv ? true : false,
-                'unread_count' => $unreadCount,
-                'profile_avatar' => $user->profile_avatar,
-            ];
-        }
-
-        // Sort by last message time descending, then those without conversations
-        usort($usersList, function ($a, $b) {
-            return $b['last_message_time'] <=> $a['last_message_time'];
-        });
-
-        $this->users = $usersList;
-    }
-
-    public function selectUser($userId)
+    public function selectUser(int $userId): void
     {
         $this->selectedUserId = $userId;
-        $this->selectedUser = User::find($userId);
-        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
-        
-        if (!$currentUser) {
-            return;
-        }
+        $this->updatedSelectedUserId();
+    }
 
-        $conversation = Conversation::where('is_group', false)
-            ->whereHas('participants', function ($query) use ($currentUser) {
-                $query->where('participant_id', $currentUser->id)
-                      ->where('participant_type', get_class($currentUser));
-            })
-            ->whereHas('participants', function ($query) use ($userId) {
-                $query->where('participant_id', $userId)
-                      ->where('participant_type', User::class);
-            })
-            ->first();
+    public function closeChat(): void
+    {
+        $this->selectedUserId = null;
+        $this->updatedSelectedUserId();
+    }
 
-        if (!$conversation) {
-            $selectedUser = User::find($userId);
-            $conversation = Conversation::create([
-                'name' => 'Chat with ' . ($selectedUser ? $selectedUser->name : 'User'),
-                'is_group' => false,
-            ]);
-
-            $conversation->participants()->create([
-                'participant_type' => get_class($currentUser),
-                'participant_id' => $currentUser->id,
-            ]);
-
-            $conversation->participants()->create([
-                'participant_type' => User::class,
-                'participant_id' => $userId,
-            ]);
-        }
-
-        $this->conversation = $conversation;
-        $this->conversationId = $conversation->id;
+    public function updatedSelectedUserId(): void
+    {
+        $this->reset('attachment', 'limit');
+        $this->resetErrorBag();
         $this->markAsRead();
-        $this->loadMessages();
-        $this->dispatch('chat-updated');
     }
 
-    public function markAsRead()
+    public function updatedAttachment(): void
     {
-        if (!$this->conversation) return;
-        
-        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
-        if (!$currentUser) return;
-
-        $this->conversation->participants()
-            ->where('participant_id', $currentUser->id)
-            ->where('participant_type', get_class($currentUser))
-            ->update(['last_read_at' => now()]);
-            
-        $this->loadUsers(); // Refresh counts in sidebar
+        $this->checkAttachment();
     }
 
-    public function loadMessages()
+    public function removeAttachment(): void
     {
-        if (!$this->conversation) {
-            $this->messages = [];
-            return;
-        }
-
-        $this->messages = $this->conversation->messages()
-            ->with('sender')
-            ->orderBy('created_at', 'asc')
-            ->get()
-            ->toArray();
+        $this->reset('attachment');
+        $this->resetErrorBag();
     }
 
-    #[On('echo-private:conversation.{conversationId},.message.sent')]
-    public function onMessageSent($event)
+    public function loadEarlier(): void
     {
-        if ($this->conversation && $this->conversation->id == $event['conversation_id']) {
-            $this->messages[] = $event;
-            $this->markAsRead(); // Mark as read since conversation is open
-            $this->dispatch('chat-updated', isIncoming: true);
-        } else {
-            $this->loadUsers(); // Refresh sidebar counts for other conversations
-            $this->dispatch('chat-updated', isIncoming: true);
+        $this->limit += self::PAGE_SIZE;
+    }
+
+    /**
+     * Called every few seconds by the page. Messages count as read only while the page is visible.
+     */
+    public function refreshChat(bool $visible = true): void
+    {
+        if ($visible) {
+            $this->markAsRead();
         }
     }
 
-    #[On('echo-private:conversation.{conversationId},.call.signal')]
-    public function onCallSignal($event)
+    /**
+     * @return bool Whether it was sent, so the page can give the text back if it was not
+     */
+    public function sendMessage(string $text = ''): bool
     {
-        $this->dispatch('incoming-call', data: $event['data']);
-    }
+        $text = trim($text);
+        $this->resetErrorBag();
 
-    public function startCall($type = 'video')
-    {
-        if (!$this->conversation) return;
+        if (mb_strlen($text) > 4000) {
+            $this->addError('message', 'This message is too long. The limit is 4,000 characters.');
 
-        $user = Auth::user() ?? Auth::guard('admin')->user();
-        $roomName = 'NexusCall_' . $this->conversation->id . '_' . time();
-
-        $data = [
-            'type' => $type,
-            'roomName' => $roomName,
-            'callerName' => $user->name,
-            'callerAvatar' => $user->profile_avatar,
-            'conversation_id' => $this->conversation->id,
-            'action' => 'offer'
-        ];
-
-        broadcast(new \App\Events\CallSignal($data))->toOthers();
-        $this->dispatch('outgoing-call', data: $data);
-    }
-
-    public function sendMessage()
-    {
-        if (!$this->conversation) {
-            return;
+            return false;
         }
-
-        $this->validate([
-            'newMessage' => 'required_without:attachment|string|max:1000',
-            'attachment' => 'nullable|file|max:10240', // 10MB max
-        ]);
-
-        $user = Auth::user() ?? Auth::guard('admin')->user(); 
-        if (!$user) {
-            return;
-        }
-        
-        $type = 'text';
-        $body = $this->newMessage;
 
         if ($this->attachment) {
-            $path = $this->attachment->store('chat-attachments', 'public');
-            $extension = $this->attachment->getClientOriginalExtension();
-            $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-            
-            if (in_array(strtolower($extension), $imageExtensions)) {
-                $type = 'image';
-            } else {
-                $type = 'file';
+            $this->checkAttachment();
+        }
+
+        if (($text === '' && ! $this->attachment) || ! $this->canSend()) {
+            return false;
+        }
+
+        if ($this->attachment) {
+            $extension = strtolower($this->attachment->getClientOriginalExtension());
+            $name = Str::limit(Str::slug(pathinfo($this->attachment->getClientOriginalName(), PATHINFO_FILENAME)), 80, '') ?: 'file';
+            // The folder is random so that links cannot be guessed; the file keeps a readable name
+            $path = $this->attachment->storeAs('chat-attachments/'.Str::random(40), "{$name}.{$extension}", 'public');
+            $this->store($path, in_array($extension, self::IMAGES) ? 'image' : 'file');
+            $this->reset('attachment');
+        }
+
+        if ($text !== '') {
+            $this->store($text, 'text');
+        }
+
+        return true;
+    }
+
+    public function sendSticker(string $sticker): void
+    {
+        if (in_array($sticker, self::STICKERS, true) && $this->canSend()) {
+            $this->store($sticker, 'sticker');
+        }
+    }
+
+    public function render(): View
+    {
+        $person = $this->person();
+        $conversation = $person ? $this->conversationWith($person) : null;
+
+        // One extra row shows whether there are earlier messages
+        $messages = $conversation?->messages()->latest('id')->limit($this->limit + 1)->get() ?? collect();
+
+        return view('livewire.chat-window', [
+            'person' => $person,
+            'people' => $this->people(),
+            'messages' => $messages->take($this->limit)->reverse()->values(),
+            'hasEarlier' => $messages->count() > $this->limit,
+            'readUntil' => $conversation?->participants->firstWhere('participant_id', $person->id)?->last_read_at,
+            'latestIncomingId' => (int) Message::whereIn('conversation_id', $this->myConversations()->select('conversation_id'))
+                ->where('sender_id', '!=', Auth::id())
+                ->max('id'),
+        ]);
+    }
+
+    protected function person(): ?User
+    {
+        $id = (int) $this->selectedUserId;
+
+        return $id && $id !== Auth::id() ? User::find($id) : null;
+    }
+
+    protected function canSend(): bool
+    {
+        return (bool) $this->person()?->status;
+    }
+
+    protected function checkAttachment(): void
+    {
+        $types = implode(',', [...self::IMAGES, ...self::FILES]);
+
+        try {
+            $this->validate(
+                ['attachment' => ['file', 'max:10240', "mimes:{$types}", "extensions:{$types}"]],
+                [
+                    'attachment.max' => 'This file is too big. The limit is 10 MB.',
+                    'attachment.*' => 'This type of file cannot be sent. Use a photo, PDF, Office document, audio, video or zip file.',
+                ],
+            );
+        } catch (ValidationException $e) {
+            $this->reset('attachment');
+
+            throw $e;
+        }
+    }
+
+    protected function myConversations()
+    {
+        return ConversationParticipant::where('participant_type', User::class)->where('participant_id', Auth::id());
+    }
+
+    protected function conversationWith(User $person): ?Conversation
+    {
+        return Conversation::where('is_group', false)
+            ->whereIn('id', $this->myConversations()->select('conversation_id'))
+            ->whereHas('participants', fn ($q) => $q->where('participant_type', User::class)->where('participant_id', $person->id))
+            ->with('participants')
+            ->oldest('id')
+            ->first();
+    }
+
+    protected function store(string $body, string $type): void
+    {
+        DB::transaction(function () use ($body, $type) {
+            $person = $this->person();
+            // Two people writing to each other for the first time must not create two conversations
+            User::whereIn('id', [Auth::id(), $person->id])->orderBy('id')->lockForUpdate()->get(['id']);
+
+            $conversation = $this->conversationWith($person);
+
+            if (! $conversation) {
+                $conversation = Conversation::create(['name' => null, 'is_group' => false]);
+                $conversation->participants()->createMany(array_map(
+                    fn ($id) => ['participant_type' => User::class, 'participant_id' => $id],
+                    [Auth::id(), $person->id],
+                ));
             }
-            $body = $path;
-        }
 
-        $message = Message::create([
-            'conversation_id' => $this->conversation->id,
-            'sender_type' => get_class($user),
-            'sender_id' => $user->id,
-            'body' => $body,
-            'type' => $type,
-        ]);
-        
-        $this->newMessage = '';
-        $this->attachment = null;
-        $this->messages[] = $message->toArray();
-        
-        try {
-            broadcast(new MessageSent($message))->toOthers();
-        } catch (\Exception $e) {
-            report($e);
-        }
+            $conversation->messages()->create([
+                'sender_type' => User::class,
+                'sender_id' => Auth::id(),
+                'body' => $body,
+                'type' => $type,
+            ]);
+        });
 
-        $this->dispatch('chat-updated', isIncoming: false);
-        $this->loadUsers(); // Refresh sidebar with latest message
+        $this->markAsRead();
     }
 
-    public function sendSticker($sticker)
+    protected function markAsRead(): void
     {
-        if (!$this->conversation) return;
+        $person = $this->person();
+        $conversation = $person ? $this->conversationWith($person) : null;
+        $latest = $conversation?->messages()->max('created_at');
 
-        $user = Auth::user() ?? Auth::guard('admin')->user(); 
-        if (!$user) return;
-
-        $message = Message::create([
-            'conversation_id' => $this->conversation->id,
-            'sender_type' => get_class($user),
-            'sender_id' => $user->id,
-            'body' => $sticker,
-            'type' => 'sticker',
-        ]);
-
-        $this->messages[] = $message->toArray();
-
-        try {
-            broadcast(new MessageSent($message))->toOthers();
-        } catch (\Exception $e) {
-            report($e);
+        if ($latest) {
+            $this->myConversations()
+                ->where('conversation_id', $conversation->id)
+                ->where(fn ($q) => $q->whereNull('last_read_at')->orWhere('last_read_at', '<', $latest))
+                ->update(['last_read_at' => $latest]);
         }
-
-        $this->dispatch('chat-updated', isIncoming: false);
-        $this->loadUsers();
     }
 
-    public function render()
+    /**
+     * Everyone who can be messaged, most recent chat first, then by name.
+     */
+    protected function people(): Collection
     {
-        return view('livewire.chat-window');
+        $conversations = Conversation::where('is_group', false)
+            ->whereIn('id', $this->myConversations()->select('conversation_id'))
+            ->whereHas('messages')
+            ->with(['participants', 'lastMessage'])
+            ->get()
+            ->keyBy(fn (Conversation $c) => $c->participants->firstWhere('participant_id', '!=', Auth::id())?->participant_id);
+
+        $unread = Message::query()
+            ->join('conversation_participants as me', 'me.conversation_id', '=', 'messages.conversation_id')
+            ->where('me.participant_type', User::class)
+            ->where('me.participant_id', Auth::id())
+            ->where('messages.sender_id', '!=', Auth::id())
+            ->where(fn ($q) => $q->whereNull('me.last_read_at')->orWhereColumn('messages.created_at', '>', 'me.last_read_at'))
+            ->groupBy('messages.conversation_id')
+            ->selectRaw('messages.conversation_id, count(*) as total')
+            ->pluck('total', 'conversation_id');
+
+        return User::whereKeyNot(Auth::id())
+            ->where(fn ($q) => $q->where('status', true)->orWhereIn('id', $conversations->keys()->filter()))
+            ->when(trim($this->search), fn ($q, $search) => $q->where('name', 'like', '%'.addcslashes($search, '%_\\').'%'))
+            ->orderBy('name')
+            ->get()
+            ->map(function (User $user) use ($conversations, $unread) {
+                $conversation = $conversations->get($user->id);
+
+                return (object) [
+                    'user' => $user,
+                    'last' => $conversation?->lastMessage,
+                    'unread' => $unread->get($conversation?->id, 0),
+                ];
+            })
+            ->sortByDesc(fn ($row) => $row->last?->id ?? 0)
+            ->values();
     }
 }
